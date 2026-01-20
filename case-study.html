@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Case Study — Skink Vision</title>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body{font-family:Almarai, sans-serif;margin:0;padding:24px;background:#030712;color:#e6eef8}
+    #site-header{position:sticky;top:0;z-index:80;backdrop-filter:blur(12px);background:transparent;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    #site-header.scrolled{background:rgba(3,7,18,0.6);box-shadow:0 12px 30px rgba(2,6,23,0.6)}
+    .container{max-width:900px;margin-inline:auto}
+    .page{opacity:0;transform:translateY(8px);transition:opacity .45s ease, transform .45s ease}
+    .page.show{opacity:1;transform:none}
+    .panel{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));backdrop-filter:blur(12px);padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+    .section{margin-top:18px}
+    .stack{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .tech{display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,0.02);color:#cfe8ff;font-size:14px}
+    .tech .logo{width:20px;height:20px;display:inline-grid;place-items:center;border-radius:6px;background:rgba(255,255,255,0.03);font-size:11px}
+    .results{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .result{background:rgba(255,255,255,0.02);padding:12px;border-radius:10px;min-width:120px;text-align:center}
+    .result .num{font-size:1.6rem;font-weight:700;color:var(--brand,#1D4ED8)}
+    /* gallery modal tweaks */
+    #gallery img{width:100%;height:180px;object-fit:cover}
+    #galleryModal img{border-radius:12px}
+    /* fade transition */
+    body.fade-out{opacity:0;transition:opacity .28s ease}
+  </style>
+</head>
+<body class="bg-[#F9F6EE] text-[#111827] antialiased">
+  <header id="site-header">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div class="brand"><a href="skink.html" class="brand-link" style="color:var(--brand,#1D4ED8);font-weight:700;text-decoration:none">Skink Vision</a></div>
+      <nav class="flex items-center gap-4">
+        <a href="skink.html">الرئيسية</a>
+        <a href="plans.html">المسارات</a>
+        <a href="portfolio.html">الأعمال</a>
+        <a href="skink.html#contact">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="page" class="page container">
+    <article class="panel">
+      <h1 id="title" class="text-2xl font-bold">عنوان المشروع</h1>
+      <p id="role" class="text-sm text-gray-400">نوع المشروع • تاريخ</p>
+
+      <hr class="my-4 border-gray-800">
+
+      <section class="section">
+        <h2 class="font-semibold">المشكلة</h2>
+        <p id="challenge" class="text-sm text-gray-300">وصف التحدي...</p>
+      </section>
+
+      <section class="section">
+        <h2 class="font-semibold">الحل</h2>
+        <p id="solution" class="text-sm text-gray-300">شرح الحل والتقنيات المستخدمة...</p>
+      </section>
+
+      <section class="section">
+        <h2 class="font-semibold">النتيجة بالأرقام</h2>
+        <div id="results" class="results">
+          <div class="result"><div class="num" data-to="0">0</div><div class="label">زيادة المبيعات</div></div>
+          <div class="result"><div class="num" data-to="0">0</div><div class="label">تحسين السرعة</div></div>
+          <div class="result"><div class="num" data-to="0">0</div><div class="label">نسبة التحويل</div></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="font-semibold">التقنيات المستخدمة</h2>
+        <div id="stack" class="stack" aria-live="polite"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="font-semibold">المعاينات</h2>
+        <div id="gallery" class="grid gap-3 grid-cols-1 sm:grid-cols-2 mt-2">
+          <img src="assets/sample1.jpg" alt="preview 1" class="gallery-thumb rounded cursor-pointer" />
+          <img src="assets/sample2.jpg" alt="preview 2" class="gallery-thumb rounded cursor-pointer" />
+        </div>
+      </section>
+
+      <div class="mt-4"><a id="liveBtn" href="#" class="px-4 py-2 rounded bg-blue-600 text-white">معاينة حية</a></div>
+    </article>
+  </main>
+
+  <script>
+    // common init
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.getElementById('page').classList.add('show');
+      document.getElementById('year')?.textContent = new Date().getFullYear();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // intercept links for smooth page transitions
+    document.querySelectorAll('a[href]').forEach(a=>{
+      const href = a.getAttribute('href');
+      if (!href.startsWith('#') && href.endsWith('.html')) {
+        a.addEventListener('click', (e)=>{ e.preventDefault(); document.body.classList.add('fade-out'); setTimeout(()=> location.href = href, 260); });
+      }
+    });
+
+    // sample content
+    const params = new URLSearchParams(location.search);
+    const id = params.get('id') || '1';
+    const content = {
+      '1': {title:'متجر الملابس X', role:'متجر إلكتروني', challenge:'انهيار في معدل التحويل بسبب بطء صفحات المنتج.', solution:'إعادة بناء صفحات المنتج، تحسين الصور وتطبيق CDN.', results:[45,65,18], stack:['HTML','CSS','JS','Shopify']},
+      '2': {title:'تطبيق توصيل Y', role:'تطبيق موبايل', challenge:'تشتت المسار لعمليات الطلب وتحديثات التتبع.', solution:'تصميم مسار موحد وتكامل خرائط وتحسين أداء الخلفية.', results:[120,40,22], stack:['React Native','Node','Maps']},
+      '3': {title:'هوية Z', role:'جرافيك', challenge:'هوية غير متناسقة عبر القنوات.', solution:'ورشة عمل + دليل علامات ومواد تسويقية.', results:[0,0,0], stack:['Illustrator','Figma']},
+      '4': {title:'Landing A', role:'Landing', challenge:'معدل ارتداد مرتفع.', solution:'تصميم CTA وتجربة تسجيل محسّنة.', results:[32,70,12], stack:['HTML','CSS','A/B']}
+    };
+
+    const data = content[id] || content['1'];
+    document.getElementById('title').textContent = data.title;
+    document.getElementById('role').textContent = data.role;
+    document.getElementById('challenge').textContent = data.challenge;
+    document.getElementById('solution').textContent = data.solution;
+    document.getElementById('liveBtn').href = '#';
+
+    // render stack with small logo placeholders
+    const stackEl = document.getElementById('stack');
+    stackEl.innerHTML = '';
+    data.stack.forEach(t=>{
+      const s = document.createElement('span'); s.className='tech';
+      const logo = document.createElement('span'); logo.className='logo'; logo.textContent = t.slice(0,2).toUpperCase();
+      const label = document.createElement('span'); label.textContent = t; s.appendChild(logo); s.appendChild(label); stackEl.appendChild(s);
+    });
+
+    // animate result numbers on scroll (IntersectionObserver)
+    const nums = document.querySelectorAll('.num');
+    const resultsSection = document.getElementById('results');
+    const animateNums = ()=>{
+      nums.forEach((el,i)=>{
+        const to = +el.dataset.to || 0; let start=0, duration=900, startTime=null;
+        function step(ts){ if(!startTime) startTime=ts; const progress=Math.min((ts-startTime)/duration,1); el.textContent = Math.round(start + (to-start)*progress); if(progress<1) requestAnimationFrame(step); }
+        requestAnimationFrame(step);
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries, o)=>{ entries.forEach(e=>{ if (e.isIntersecting){ animateNums(); o.disconnect(); } }); }, {threshold:0.4});
+      io.observe(resultsSection);
+    } else { animateNums(); }
+
+    // Simple lightbox gallery modal
+    const gallery = document.getElementById('gallery');
+    const createModal = ()=>{
+      const modal = document.createElement('div'); modal.id='galleryModal'; modal.style.cssText='position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.75);z-index:1200';
+      const img = document.createElement('img'); img.style.maxWidth='90%'; img.style.maxHeight='90%'; img.className='rounded'; modal.appendChild(img);
+      modal.addEventListener('click', ()=> modal.style.display='none'); document.body.appendChild(modal); return modal;
+    };
+    const modal = createModal();
+    document.querySelectorAll('.gallery-thumb').forEach(img=> img.addEventListener('click', ()=>{ modal.querySelector('img').src = img.src; modal.style.display='flex'; }));
+
+    // header scroll behavior (if header exists)
+    const header = document.getElementById('site-header');
+    if (header) window.addEventListener('scroll', ()=> header.classList.toggle('scrolled', window.scrollY>18));
+
+    // mobile menu toggle (simple)
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    function setMenu(open){ mobileMenu.classList.toggle('hidden', !open); menuBtn.setAttribute('aria-expanded', String(open)); const icon = menuBtn.querySelector('[data-lucide]'); if (icon) icon.setAttribute('data-lucide', open ? 'x' : 'menu'); try{ lucide.createIcons({ attrs: { 'stroke-width': '1.5' } }); }catch(e){} }
+    menuBtn?.addEventListener('click', ()=> setMenu(menuBtn.getAttribute('aria-expanded')!=='true'));
+  </script>
+
+  <footer id="site-footer">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div>© <span id="year">2026</span> Skink Vision</div>
+      <nav class="flex gap-3"><a href="skink.html">الرئيسية</a><a href="plans.html">المسارات</a><a href="portfolio.html">الأعمال</a></nav>
+    </div>
+  </footer>
+
+  <!-- gallery modal element (moved here to keep markup near footer) -->
+  <div id="galleryModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);align-items:center;justify-content:center;z-index:1200">
+    <img src="" alt="" style="max-width:90%;max-height:90%;border-radius:12px" />
+  </div>
+
+</body>
+</html>

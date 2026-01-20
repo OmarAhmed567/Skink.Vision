@@ -1,0 +1,1509 @@
+<html lang="ar" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skink Vision | نشكل رؤيتك</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&amp;family=Montserrat:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <link id="favicon" rel="icon" type="image/png" href="assets/logo.png" data-light-src="assets/logo.png" data-dark-src="assets/logo white.png">
+    <meta id="themeColor" name="theme-color" content="#F9F6EE">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* Improved dark-mode overrides for better readability */
+    .dark body {
+      background-color: #030712 !important;
+      color: #e6eef8 !important;
+    }
+
+    /* Make links and icons more visible in dark mode */
+    .dark a { color: #9bd1ff !important; }
+    .dark [data-lucide] { color: var(--brand) !important; stroke: currentColor !important; }
+
+    /* Card / surface backgrounds: slightly lighter than page background for separation */
+    .dark .bg-white,
+    .dark .bg-white\/60,
+    .dark .bg-white\/70,
+    .dark .bg-white\/75,
+    .dark .bg-white\/80 {
+      background-color: rgba(255,255,255,0.04) !important;
+      color: inherit !important;
+    }
+
+    .dark .bg-\[\#F9F6EE\] { background-color: #071025 !important; }
+
+    /* Ensure primary text and muted text are readable */
+    .dark .text-\#111827,
+    .dark .text-\#6B7280,
+    .dark .text-slate-600,
+    .dark .text-gray-500 {
+      color: #cfe8ff !important;
+    }
+    .dark .text-\#6B7280 { color: #9fb0c7 !important; }
+
+    /* Borders and shadows subtle but visible */
+    .dark .border-black\/10 { border-color: rgba(255,255,255,0.06) !important; }
+    .dark .border-black\/5 { border-color: rgba(255,255,255,0.04) !important; }
+    .dark .rounded-2xl.border { border-color: rgba(255,255,255,0.06) !important; }
+    .dark .shadow-sm { box-shadow: 0 6px 20px rgba(2,6,23,0.6) !important; }
+
+    /* Buttons and primary accents stay strong */
+    .dark .bg-\#1D4ED8, .dark .bg-\[\#1D4ED8\] { background-color: #1D4ED8 !important; color: #fff !important; }
+
+    /* Keep form inputs readable */
+    .dark input, .dark textarea, .dark select { color: #e6eef8 !important; background-color: rgba(255,255,255,0.02) !important; }
+
+    /* Small utility: ensure brand/typeface elements inherit color */
+    .dark .font-\[\'Almarai\'\] { color: inherit !important; }
+    /* Mobile / smooth-scroll / reveal utilities */
+    html { scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+    body { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    a, button, input, textarea { -webkit-tap-highlight-color: transparent; }
+
+    /* Reveal-on-scroll */
+    .reveal-on-scroll { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2,.9,.2,1), transform .6s cubic-bezier(.2,.9,.2,1); will-change: opacity, transform; }
+    .reveal-on-scroll.show { opacity: 1; transform: none; }
+
+    /* Header hide/show */
+    header { transition: transform .28s ease, background-color .18s ease; will-change: transform; }
+    .header-hidden { transform: translateY(-110%); }
+
+    /* Prefer reduced motion respects */
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-on-scroll, .hero-reveal { transition: none !important; animation: none !important; }
+    }
+    /* Hero visuals: animated gradient background and subtle particles */
+    .hero-visual { position: relative; overflow: visible; }
+    .hero-visual .hero-bg {
+      position: absolute; inset: -20% -10% auto -10%; height: 180%; z-index: 0; pointer-events: none;
+      background: radial-gradient(600px 300px at 10% 20%, rgba(29,78,216,0.14), transparent 10%),
+                  radial-gradient(500px 260px at 90% 80%, rgba(245,158,11,0.08), transparent 12%),
+                  linear-gradient(90deg, #f9f6ee, #f9f6ee, opacity-0);
+      filter: blur(24px);
+      transform: translateY(0);
+      animation: heroGradient 12s linear infinite alternate;
+    }
+
+    .hero-visual::after {
+      content: '';
+      position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background-image: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.02), transparent 10%),
+                        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.015), transparent 8%);
+      mix-blend-mode: overlay;
+    }
+
+    @keyframes heroGradient {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(-6%) rotate(3deg); }
+    }
+
+    /* Hero title reveal */
+    .hero-reveal { opacity: 0; transform: translateY(24px); }
+    .hero-reveal.show { animation: riseUp 700ms cubic-bezier(.2,.9,.2,1) forwards; }
+    @keyframes riseUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Brand name glow */
+    .brand-name { display: inline-block; font-family: 'Almarai', sans-serif; font-weight:700; color: #1D4ED8; text-shadow: 0 6px 18px rgba(29,78,216,0.18); }
+
+    /* Ensure hero foreground content sits above visuals */
+    .hero-content { position: relative; z-index: 2; }
+
+    /* Estimator: glass cards + counter */
+    /* Advanced glassmorphism */
+    :root { --brand: #1D4ED8; --glass-bg: rgba(255,255,255,0.10); --glass-border: rgba(255,255,255,0.20); }
+    .estimator { position: relative; }
+    .glass-card { background: rgba(255,255,255,0.10); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 1rem; }
+    .glass-card .card-select { cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+    .glass-card .card-select:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(2,6,23,0.45); }
+    .glass-card.selected { background: linear-gradient(180deg, rgba(29,78,216,0.12), rgba(255,255,255,0.02)); border-color: rgba(29,78,216,0.18); }
+    .price-value { font-size: 1.9rem; font-weight: 700; color: #1D4ED8; }
+    .small-muted { color: rgba(255,255,255,0.7); }
+    .est-actions .whatsapp-btn { background: linear-gradient(90deg,#25D366,#128C7E); color:#fff; }
+    .est-actions .whatsapp-btn:hover { opacity: .95; }
+
+
+    /* Buttons: lively hover with lift and glow */
+    button, .inline-flex.rounded-2xl { transition: transform .18s cubic-bezier(.2,.9,.2,1), box-shadow .18s ease, filter .18s ease; will-change: transform, box-shadow; }
+    button:hover, .inline-flex.rounded-2xl:hover { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(29,78,216,0.18), 0 0 30px rgba(29,78,216,0.08); }
+    button:active, .inline-flex.rounded-2xl:active { transform: translateY(-1px); }
+
+    /* Very light secondary text in dark mode */
+    .dark .text-\#6B7280, .dark .text-\[\#6B7280\] { color: #cfd8e6 !important; }
+
+    /* Enhanced cinematic fade-up reveal animation */
+    .reveal-on-scroll { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity .82s cubic-bezier(.2,.9,.2,1), transform .82s cubic-bezier(.2,.9,.2,1), filter .82s ease; will-change: opacity, transform, filter; }
+    .reveal-on-scroll.show { opacity: 1; transform: none; filter: none; }
+
+    /* Estimator: selected card border + check mark */
+    .card-select { border: 1px solid rgba(0,0,0,0.06); border-radius: .75rem; padding: .75rem; }
+    .card-select.selected { border-width: 2px; border-color: var(--brand) !important; box-shadow: 0 28px 80px rgba(29,78,216,0.16), 0 0 48px rgba(29,78,216,0.08); position: relative; }
+    .card-select .check-wrap { position: absolute; top: 8px; right: 10px; width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; background: linear-gradient(180deg,var(--brand),#7C3AED); box-shadow: 0 8px 26px rgba(29,78,216,0.22); color: #fff; transform: scale(0); transition: transform .28s cubic-bezier(.2,.9,.2,1); }
+    .card-select.selected .check-wrap { transform: scale(1); }
+
+    /* Glow around active card */
+    .card-select.selected::before { content: ''; position: absolute; inset: -8px; border-radius: 12px; background: radial-gradient(600px 160px at 20% 10%, rgba(29,78,216,0.10), transparent 12%); z-index: -1; filter: blur(8px); }
+
+    /* Sticky transparent navbar: initially fully transparent, blur & bg on scroll */
+    header { position: sticky; top: 0; z-index: 60; background-color: transparent !important; transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease, backdrop-filter .18s ease; }
+    .dark header { background-color: transparent !important; }
+    header.scrolled { background-color: rgba(249,246,238,0.55) !important; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); box-shadow: 0 16px 40px rgba(2,6,23,0.14); }
+    .dark header.scrolled { background-color: rgba(3,7,18,0.6) !important; }
+
+    /* Pulse keyframes for action buttons */
+    @keyframes subtlePulse {
+      0% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(0,0,0,0)); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    /* Apply pulse to WhatsApp and calc buttons */
+    #waBtn, #calcBtn, .whatsapp-btn { animation: subtlePulse 3.6s ease-in-out infinite; }
+    #waBtn:hover, #calcBtn:hover, .whatsapp-btn:hover { box-shadow: 0 18px 40px rgba(29,78,216,0.12), 0 0 36px rgba(29,78,216,0.06); transform: translateY(-6px); }
+
+    /* Card hover lift for services and estimator cards */
+    .rounded-3xl:hover, .glass-card:hover, .card-select:hover { transform: translateY(-8px); transition: transform .22s cubic-bezier(.2,.9,.2,1), box-shadow .22s ease; }
+    .dark .rounded-3xl, .dark .glass-card { border-color: rgba(255,255,255,0.10) !important; }
+
+    /* H2 weight stronger */
+    h2 { font-weight: 900 !important; }
+
+    /* Dark-mode cyberpunk corner accents */
+    .dark body::before {
+      content: '';
+      position: fixed; inset: auto 0 0 -10%; width: 60vw; height: 60vh; pointer-events: none; z-index: 0;
+      background: radial-gradient(closest-side at 10% 100%, rgba(29,78,216,0.08), transparent 18%);
+      mix-blend-mode: screen; filter: blur(18px);
+    }
+    .dark body::after {
+      content: '';
+      position: fixed; inset: -10% -10% auto auto; width: 50vw; height: 50vh; pointer-events: none; z-index: 0;
+      background: radial-gradient(closest-side at 100% 0%, rgba(124,58,237,0.06), transparent 18%);
+      mix-blend-mode: screen; filter: blur(18px);
+    }
+
+    /* Comfortable spacing for mobile sections */
+    section { padding-top: 2.25rem; padding-bottom: 2.25rem; }
+    @media(min-width:768px){ section { padding-top: 3.5rem; padding-bottom: 3.5rem; } }
+  </style>
+</head>
+
+<body class="bg-[#F9F6EE] text-[#111827] antialiased">
+  <!-- Scroll progress bar -->
+  <div id="scrollProgress" aria-hidden="true" style="position:fixed;inset:0 0 auto 0;height:3px;z-index:80;background:linear-gradient(90deg,var(--brand,#1D4ED8),#7C3AED);width:0%;transition:width 160ms linear"></div>
+  <!-- Subtle grid background -->
+  <div class="pointer-events-none fixed inset-0 opacity-[0.22]">
+    <div class="absolute inset-0" style="background-image:
+        linear-gradient(to right, rgba(37,99,235,0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(37,99,235,0.08) 1px, transparent 1px);
+        background-size: 3.5rem 3.5rem;
+        mask-image: radial-gradient(70% 60% at 50% 18%, black 35%, transparent 72%);">
+    </div>
+  </div>
+
+  <div class="relative">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl" style="background-color: #f9f6ee;">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+          <!-- Logo -->
+          <div class="flex items-center gap-3">
+            <a href="#top" class="group inline-flex items-center gap-3">
+              <div class="h-9 w-9 rounded-xl bg-[#F9F6EE] text-white grid place-items-center shadow-sm">
+                <img id="brandLogo" src="assets/logo.png" data-light-src="assets/logo.png" data-dark-src="assets/logo white.png" alt="SV" class="h-6 w-6 object-contain" onerror="this.style.display='none'">
+              </div>
+              <div class="leading-tight">
+                <div class="font-['Montserrat'] font-medium tracking-tight text-sm text-[#111827]">
+                  skinkvision<span class="text-[#6B7280]">
+                </div>
+                <div class="font-['Almarai'] text-xs text-[#6B7280]">
+                  Web • UI/UX • Marketing
+                </div>
+              </div>
+            </a>
+          </div>
+
+          <!-- Desktop nav -->
+          <nav class="hidden lg:flex items-center gap-1 font-['Almarai'] text-sm text-[#6B7280]">
+            <a data-i18n="nav_home" class="rounded-lg px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="#home">الرئيسية</a>
+            <a data-i18n="nav_services" class="rounded-lg px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="#services">خدماتنا</a>
+            <a data-i18n="nav_portfolio" class="rounded-lg px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="portfolio.html">أعمالنا</a>
+            <a class="rounded-lg px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="plans.html">المسارات</a>
+            <a data-i18n="nav_contact" class="rounded-lg px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="#contact">اتصل بنا</a>
+          </nav>
+
+          <!-- Actions -->
+          <div class="flex items-center gap-2">
+            <a href="#services" class="hidden sm:inline-flex items-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-2 font-['Almarai'] text-sm font-semibold text-white shadow-sm hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/35 focus:ring-offset-2 focus:ring-offset-[#F6F1E6] transition">
+              <span data-i18n="prices">الأسعار</span>
+              <i data-lucide="arrow-left" class="h-5 w-5"></i>
+            </a>
+
+            <!-- Language toggle -->
+            <button id="langBtn" title="تغيير اللغة" class="hidden sm:inline-flex items-center gap-2 rounded-xl border border-black/10 bg-white/70 px-3 py-2 text-[#111827] shadow-sm hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/25 focus:ring-offset-2 focus:ring-offset-[#F6F1E6] transition">
+              <span id="langLabel">EN</span>
+            </button>
+
+            <!-- Theme toggle -->
+            <button id="themeBtn" title="تبديل الوضع" class="hidden sm:inline-flex items-center gap-2 rounded-xl border border-black/10 bg-white/70 px-3 py-2 text-[#111827] shadow-sm hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/25 focus:ring-offset-2 focus:ring-offset-[#F6F1E6] transition">
+              <i data-lucide="sun" id="themeIcon" class="h-5 w-5"></i>
+            </button>
+
+            <button id="menuBtn" class="lg:hidden inline-flex items-center justify-center rounded-xl border border-black/10 bg-white/70 px-3 py-2 text-[#111827] shadow-sm hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/25 focus:ring-offset-2 focus:ring-offset-[#F6F1E6] transition" aria-expanded="false" aria-controls="mobileMenu">
+              <span class="sr-only">فتح القائمة</span>
+              <i data-lucide="menu" class="h-5 w-5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="lg:hidden hidden pb-4">
+          <div class="rounded-2xl border border-black/10 bg-white/75 p-3 shadow-sm">
+            <div class="grid gap-1 font-['Almarai'] text-sm text-[#6B7280]">
+              <a data-i18n="nav_home" class="rounded-xl px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="#home">الرئيسية</a>
+              <a data-i18n="nav_services" class="rounded-xl px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="#services">خدماتنا</a>
+              <a data-i18n="nav_portfolio" class="rounded-xl px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="#portfolio">أعمالنا</a>
+              <a data-i18n="nav_contact" class="rounded-xl px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="#contact">اتصل بنا</a>
+
+              <a href="#services" class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-4 py-2 font-['Almarai'] text-sm font-semibold text-white shadow-sm hover:opacity-95 transition">
+                <span data-i18n="prices">الأسعار</span>
+                <i data-lucide="arrow-left" class="h-5 w-5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="h-px w-full bg-black/5"></div>
+    </header>
+
+    <main id="top" class="relative">
+      <!-- Keep existing hero (unchanged layout) -->
+      <section id="home" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 sm:pt-14 lg:pt-16 pb-10 sm:pb-14 reveal-on-scroll">
+        <div class="grid items-center gap-10 lg:grid-cols-2">
+          <div class="order-2 lg:order-1">
+            <div class="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/60 px-4 py-2 text-xs font-['Montserrat'] font-medium text-[#6B7280]">
+              <span class="inline-flex h-2 w-2 rounded-full bg-[#1D4ED8]"></span>
+              <span data-i18n="badge">Skink Vision • حلول رقمية للبراندات</span>
+            </div>
+
+            <div class="hero-visual">
+              <div class="hero-bg" aria-hidden="true"></div>
+              <div class="hero-content">
+                <h1 data-i18n-html="true" data-i18n="hero_title" class="hero-reveal mt-6 font-['Almarai'] text-3xl sm:text-4xl lg:text-5xl tracking-tight font-semibold text-[#111827] leading-[1.2]">
+                  نشكل رؤيتك.. <span class="brand-name">Skink Vision</span> <span class="text-[#1D4ED8]">لتناسب السوق</span>
+                </h1>
+              </div>
+            </div>
+
+            <p data-i18n="hero_sub" class="mt-4 font-['Almarai'] text-base sm:text-lg text-[#6B7280] leading-relaxed max-w-xl">
+              نحن نبني هويتك الرقمية باستخدام أحدث تقنيات الـ UI/UX والبرمجة، لضمان نمو مستدام.
+            </p>
+
+            <div class="mt-7 flex flex-col sm:flex-row gap-3 sm:items-center">
+              <a href="#services" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-5 py-3 font-['Almarai'] text-sm font-semibold text-white shadow-sm hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/35 focus:ring-offset-2 focus:ring-offset-[#F6F1E6] transition">
+                <span data-i18n="discover_services">اكتشف خدماتنا</span>
+                <i data-lucide="arrow-left" class="h-5 w-5"></i>
+              </a>
+
+              <a href="#portfolio" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-black/10 bg-white/70 px-5 py-3 font-['Almarai'] text-sm font-semibold text-[#111827] shadow-sm hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/20 focus:ring-offset-2 focus:ring-offset-[#F6F1E6] transition">
+                <i data-lucide="images" class="h-5 w-5 text-[#1D4ED8]"></i>
+                <span data-i18n="see_portfolio">شاهد أمثلة أعمالنا</span>
+              </a>
+            </div>
+
+            <div class="mt-10 grid grid-cols-3 gap-3 max-w-xl">
+              <div class="rounded-2xl border border-black/10 bg-white/60 p-4">
+                <div class="font-['Montserrat'] text-lg sm:text-xl tracking-tight font-semibold text-[#111827]">UI/UX</div>
+                <div class="mt-1 font-['Almarai'] text-xs text-[#6B7280]">تجربة استخدام واضحة</div>
+              </div>
+              <div class="rounded-2xl border border-black/10 bg-white/60 p-4">
+                <div class="font-['Montserrat'] text-lg sm:text-xl tracking-tight font-semibold text-[#111827]">Web</div>
+                <div class="mt-1 font-['Almarai'] text-xs text-[#6B7280]">تطوير سريع وخفيف</div>
+              </div>
+              <div class="rounded-2xl border border-black/10 bg-white/60 p-4">
+                <div class="font-['Montserrat'] text-lg sm:text-xl tracking-tight font-semibold text-[#111827]">Growth</div>
+                <div class="mt-1 font-['Almarai'] text-xs text-[#6B7280]">تسويق موجّه</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="order-1 lg:order-2">
+            <div class="relative overflow-hidden rounded-3xl border border-black/10 bg-white/60 shadow-sm">
+              <div class="absolute inset-0 opacity-[0.55]" style="background:
+                  radial-gradient(60% 50% at 70% 20%, rgba(29,78,216,0.18), transparent 60%),
+                  radial-gradient(50% 50% at 20% 80%, rgba(107,114,128,0.14), transparent 60%);">
+              </div>
+
+              <div class="relative p-6 sm:p-8">
+                <div class="flex items-center justify-between gap-4">
+                  <div data-i18n="brand_dashboard" class="font-['Montserrat'] font-medium text-sm text-[#6B7280]">Brand Dashboard</div>
+                  <div class="flex items-center gap-2">
+                    <span class="h-2 w-2 rounded-full bg-black/10"></span>
+                    <span class="h-2 w-2 rounded-full bg-black/10"></span>
+                    <span class="h-2 w-2 rounded-full bg-[#1D4ED8]"></span>
+                  </div>
+                </div>
+
+                <div class="mt-6 grid gap-4">
+                  <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+                    <div class="flex items-center justify-between">
+                      <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 rounded-2xl bg-[#1D4ED8]/10 grid place-items-center">
+                          <i data-lucide="trending-up" class="h-5 w-5 text-[#1D4ED8]"></i>
+                        </div>
+                        <div>
+                          <div data-i18n="sales_growth" class="font-['Almarai'] text-sm font-semibold text-[#111827]">نمو المبيعات</div>
+                          <div data-i18n="week_over_week" class="font-['Montserrat'] text-xs text-[#6B7280]">Week over week</div>
+                        </div>
+                      </div>
+                      <div class="font-['Montserrat'] text-sm font-semibold text-[#111827]">+24%</div>
+                    </div>
+
+                    <div class="mt-4 h-24 rounded-2xl border border-black/10 bg-white/70 p-3">
+                      <div class="h-full w-full rounded-xl" style="background:
+                          linear-gradient(180deg, rgba(29,78,216,0.18), rgba(29,78,216,0.02)),
+                          repeating-linear-gradient(to right, rgba(0,0,0,0.06) 0 1px, transparent 1px 18px);">
+                        <div class="h-full w-full" style="background:
+                            linear-gradient(to right,
+                              transparent 0%,
+                              transparent 8%,
+                              rgba(29,78,216,0.55) 8%,
+                              rgba(29,78,216,0.55) 10%,
+                              transparent 10%,
+                              transparent 20%,
+                              rgba(29,78,216,0.55) 20%,
+                              rgba(29,78,216,0.55) 22%,
+                              transparent 22%,
+                              transparent 34%,
+                              rgba(29,78,216,0.55) 34%,
+                              rgba(29,78,216,0.55) 36%,
+                              transparent 36%,
+                              transparent 48%,
+                              rgba(29,78,216,0.55) 48%,
+                              rgba(29,78,216,0.55) 50%,
+                              transparent 50%,
+                              transparent 62%,
+                              rgba(29,78,216,0.55) 62%,
+                              rgba(29,78,216,0.55) 64%,
+                              transparent 64%,
+                              transparent 78%,
+                              rgba(29,78,216,0.55) 78%,
+                              rgba(29,78,216,0.55) 80%,
+                              transparent 80%,
+                              transparent 100%); opacity: .9;">
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+                      <div class="flex items-start justify-between gap-3">
+                        <div>
+                          <div data-i18n="ux" class="font-['Almarai'] text-sm font-semibold text-[#111827]">تجربة مستخدم</div>
+                          <div data-i18n="ux_sub" class="mt-1 font-['Almarai'] text-xs text-[#6B7280]">تحسين التحويل</div>
+                        </div>
+                        <i data-lucide="mouse-pointer-click" class="h-5 w-5 text-[#1D4ED8]"></i>
+                      </div>
+                      <div class="mt-4 flex items-center gap-2">
+                        <div class="h-2 flex-1 rounded-full bg-black/10 overflow-hidden">
+                          <div class="h-full w-[72%] bg-[#1D4ED8] rounded-full"></div>
+                        </div>
+                        <div class="font-['Montserrat'] text-xs font-semibold text-[#111827]">72%</div>
+                      </div>
+                    </div>
+
+                    <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+                      <div class="flex items-start justify-between gap-3">
+                        <div>
+                          <div data-i18n="performance" class="font-['Almarai'] text-sm font-semibold text-[#111827]">الأداء</div>
+                          <div data-i18n="performance_sub" class="mt-1 font-['Almarai'] text-xs text-[#6B7280]">تحميل خفيف</div>
+                        </div>
+                        <i data-lucide="zap" class="h-5 w-5 text-[#1D4ED8]"></i>
+                      </div>
+                      <div class="mt-4 flex items-center gap-2">
+                        <div class="h-2 flex-1 rounded-full bg-black/10 overflow-hidden">
+                          <div class="h-full w-[86%] bg-[#1D4ED8] rounded-full"></div>
+                        </div>
+                        <div class="font-['Montserrat'] text-xs font-semibold text-[#111827]">86%</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                      <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 rounded-2xl bg-[#6B7280]/10 grid place-items-center">
+                          <i data-lucide="shirt" class="h-5 w-5 text-[#6B7280]"></i>
+                        </div>
+                        <div>
+                          <div class="font-['Almarai'] text-sm font-semibold text-[#111827]">جاهزين لبراندات الملابس</div>
+                          <div class="font-['Almarai'] text-xs text-[#6B7280]">واجهة متجر + تسويق + هوية</div>
+                        </div>
+                      </div>
+                      <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-black/10 bg-white px-4 py-2 font-['Almarai'] text-sm font-semibold text-[#111827] hover:bg-black/5 transition">
+                        <span>اطلب عرض</span>
+                        <i data-lucide="file-text" class="h-5 w-5 text-[#1D4ED8]"></i>
+                      </a>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-3">
+              <div class="rounded-2xl border border-black/10 bg-white/60 p-4">
+                <div data-i18n="approach_label" class="font-['Montserrat'] text-xs text-[#6B7280]">Approach</div>
+                <div data-i18n="approach_text" class="mt-1 font-['Almarai'] text-sm font-semibold text-[#111827]">Minimal • واضح • قابل للتوسع</div>
+              </div>
+              <div class="rounded-2xl border border-black/10 bg-white/60 p-4">
+                <div data-i18n="focus_label" class="font-['Montserrat'] text-xs text-[#6B7280]">Focus</div>
+                <div data-i18n="focus_text" class="mt-1 font-['Almarai'] text-sm font-semibold text-[#111827]">تحويل + ثقة + سرعة</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services (updated to match the provided design) -->
+      <section id="services" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14 reveal-on-scroll">
+        <div class="text-center">
+          <h2 data-i18n="services_title" class="font-['Almarai'] text-3xl sm:text-4xl tracking-tight font-semibold text-[#111827]">
+            هنبدأ شغل مع بعض إزاي؟
+          </h2>
+          <p data-i18n="services_sub" class="mt-4 font-['Almarai'] text-base sm:text-lg text-[#6B7280] leading-relaxed max-w-3xl mx-auto">
+            احنا مش بنبيع باقات معلّبة؛ احنا بنصمم حلول تناسب حجم مشروعك بالظبط. بنمضي معاك عقد رسمي يضمن حقك، ويوضح تكلفة التأسيس والمصاريف الشهرية للدعم.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-6 lg:grid-cols-3 items-stretch">
+          <!-- Left card: Dominator -->
+          <article class="relative rounded-[2rem] border border-black/10 bg-white shadow-sm overflow-hidden">
+            <div class="p-7 sm:p-8">
+              <div class="flex items-center justify-between">
+                <div class="h-11 w-11 rounded-2xl bg-[#EEF2FF] grid place-items-center">
+                  <i data-lucide="shield" class="h-5 w-5 text-[#1D4ED8]"></i>
+                </div>
+                <div class="h-11 w-11 rounded-2xl bg-[#F3F4F6] grid place-items-center opacity-0"></div>
+              </div>
+
+              <h3 class="mt-6 font-['Almarai'] text-xl tracking-tight font-semibold text-[#111827]">
+                مسار السيطرة <span class="font-['Montserrat']">(Dominator)</span>
+              </h3>
+              <p class="mt-3 font-['Almarai'] text-base text-[#6B7280] leading-relaxed">
+                للمشاريع الكبيرة والأنظمة الخاصة
+              </p>
+
+              <div class="mt-6 rounded-2xl border border-black/10 bg-[#F9FAFB] p-4 text-center">
+                <div class="font-['Almarai'] text-sm text-[#6B7280]">تطوير شامل + خطة دعم VIP مخصصة</div>
+                <div class="mt-2 font-['Almarai'] text-sm font-semibold text-[#1D4ED8]">السعر النهائي بيتحدد بعد أول استشارة</div>
+              </div>
+
+              <ul class="mt-7 space-y-4 font-['Almarai'] text-base text-[#374151]">
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="h-5 w-5 text-[#1D4ED8] mt-0.5"></i>
+                  <span>تطبيق موبايل (Native)، أو ويب منظم جداً</span>
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="h-5 w-5 text-[#1D4ED8] mt-0.5"></i>
+                  <span>لوحة تحكم خاصة بيك تدير منها كل تفاصيله</span>
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="h-5 w-5 text-[#1D4ED8] mt-0.5"></i>
+                  <span>إضافة خصائص ذكاء اصطناعي <span class="font-['Montserrat']">(AI Integration)</span></span>
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="h-5 w-5 text-[#1D4ED8] mt-0.5"></i>
+                  <span>تطوير وتوسعة الأنظمة اللي عندك بالفعل</span>
+                </li>
+              </ul>
+
+              <div class="mt-8">
+                <div class="flex items-center justify-center gap-2 font-['Almarai'] text-xs text-[#6B7280]">
+                  <i data-lucide="gift" class="h-4 w-4 text-[#F97316]"></i>
+                  <span>هدايا مجانية في كل عقد:</span>
+                </div>
+                <ul class="mt-3 space-y-2 font-['Almarai'] text-xs text-[#16A34A] text-center">
+                  <li>ساعة استشارة استراتيجية كل شهر</li>
+                  <li>استضافة <span class="font-['Montserrat']">(Hosting)</span> بأعلى أداء</li>
+                </ul>
+              </div>
+
+              <a href="path-starter.html" class="mt-8 inline-flex w-full items-center justify-center rounded-2xl bg-[#1D4ED8] px-5 py-3 font-['Almarai'] text-sm font-semibold text-white shadow-sm hover:opacity-95 transition">
+                اكتشف تفاصيل المسار
+              </a>
+            </div>
+          </article>
+
+          <!-- Middle card: Brand (featured) -->
+          <article class="relative rounded-[2rem] bg-[#1E4AA8] shadow-[0_20px_50px_-20px_rgba(30,74,168,0.55)] overflow-hidden">
+            <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+              <div class="rounded-full bg-[#F59E0B] px-4 py-2 font-['Almarai'] text-xs font-semibold text-[#111827] shadow-sm">
+                السعر الأكثر طلباً
+              </div>
+            </div>
+
+            <div class="p-7 sm:p-8 text-white">
+              <div class="flex items-center justify-between">
+                <div class="h-11 w-11 rounded-2xl bg-white/10 grid place-items-center">
+                  <i data-lucide="rocket" class="h-5 w-5 text-white"></i>
+                </div>
+                <div class="h-11 w-11 rounded-2xl bg-white/10 grid place-items-center">
+                  <i data-lucide="sparkles" class="h-5 w-5 text-white"></i>
+                </div>
+              </div>
+
+              <h3 class="mt-6 font-['Almarai'] text-xl tracking-tight font-semibold text-white">
+                مسار النمو <span class="font-['Montserrat']">(Brand)</span>
+              </h3>
+              <p class="mt-3 font-['Almarai'] text-base text-white/80 leading-relaxed">
+                للمتاجر الإلكترونية المتكاملة <span class="font-['Montserrat']">(ملابس/منتجات)</span>
+              </p>
+
+              <div class="mt-6 rounded-2xl border border-white/15 bg-white/10 p-4 text-center">
+                <div class="font-['Almarai'] text-sm text-white/85">تجهيز المتجر + إدارة نمو شهرية</div>
+                <div class="mt-2 font-['Almarai'] text-sm font-semibold text-white">السعر النهائي بيتحدد بعد أول استشارة</div>
+              </div>
+
+              <ul class="mt-7 space-y-4 font-['Almarai'] text-base text-white/90">
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="h-5 w-5 text-white mt-0.5"></i>
+                  <span>ستوفر كامل من الألف للياء بشكل احترافي</span>
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="h-5 w-5 text-white mt-0.5"></i>
+                  <span>نظام ذكي لإدارة المخزون والمنتجات</span>
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="h-5 w-5 text-white mt-0.5"></i>
+                  <span>ربط مباشر مع شركات الشحن والدفع <span class="font-['Montserrat']">(Visa/Fawry)</span></span>
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="h-5 w-5 text-white mt-0.5"></i>
+                  <span>تحسين تجربة العميل عشان تزود مبيعاتك</span>
+                </li>
+              </ul>
+
+              <div class="mt-8">
+                <div class="flex items-center justify-center gap-2 font-['Almarai'] text-xs text-white/80">
+                  <i data-lucide="gift" class="h-4 w-4 text-[#FCD34D]"></i>
+                  <span>هدايا مجانية في كل عقد:</span>
+                </div>
+                <ul class="mt-3 space-y-2 font-['Almarai'] text-xs text-[#BBF7D0] text-center">
+                  <li>خصم <span class="font-['Montserrat']">50%</span> على تصميم الهوية الاحترافية</li>
+                  <li>فحص <span class="font-['Montserrat']">SEO</span> كامل لموقعك مجاناً</li>
+                </ul>
+              </div>
+
+              <a href="path-growth.html" class="mt-8 inline-flex w-full items-center justify-center rounded-2xl bg-white px-5 py-3 font-['Almarai'] text-sm font-semibold text-[#1E4AA8] shadow-sm hover:bg-white/95 transition">
+                اكتشف تفاصيل المسار
+              </a>
+            </div>
+          </article>
+
+          <!-- Right card: Starter -->
+          <article class="relative rounded-[2rem] border border-black/10 bg-white shadow-sm overflow-hidden">
+            <div class="p-7 sm:p-8">
+              <div class="flex items-center justify-between">
+                <div class="h-11 w-11 rounded-2xl bg-[#EEF2FF] grid place-items-center">
+                  <i data-lucide="zap" class="h-5 w-5 text-[#1D4ED8]"></i>
+                </div>
+                <div class="h-11 w-11 rounded-2xl bg-[#F3F4F6] grid place-items-center opacity-0"></div>
+              </div>
+
+              <h3 class="mt-6 font-['Almarai'] text-xl tracking-tight font-semibold text-[#111827]">
+                مسار الانطلاق <span class="font-['Montserrat']">(Starter)</span>
+              </h3>
+              <p class="mt-3 font-['Almarai'] text-base text-[#6B7280] leading-relaxed">
+                مثالي للبراندات اللي بتبدأ وصفحات الهبوط
+              </p>
+
+              <div class="mt-6 rounded-2xl border border-black/10 bg-[#F9FAFB] p-4 text-center">
+                <div class="font-['Almarai'] text-sm text-[#6B7280]">تصميم + برمجة + تتبع خفيف</div>
+                <div class="mt-2 font-['Almarai'] text-sm font-semibold text-[#1D4ED8]">السعر النهائي بيتحدد بعد أول استشارة</div>
+              </div>
+
+              <ul class="mt-7 space-y-4 font-['Almarai'] text-base text-[#374151]">
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="h-5 w-5 text-[#1D4ED8] mt-0.5"></i>
+                  <span>تصميم صفحة هبوط <span class="font-['Montserrat']">(Landing Page)</span> تحطّم العين</span>
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="h-5 w-5 text-[#1D4ED8] mt-0.5"></i>
+                  <span>برمجة سريعة وشغالة <span class="font-['Montserrat']">100%</span> على الموبايل</span>
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="h-5 w-5 text-[#1D4ED8] mt-0.5"></i>
+                  <span>ربط البيكسل <span class="font-['Montserrat']">(Pixel)</span> وكل أدوات التحليل</span>
+                </li>
+                <li class="flex gap-3">
+                  <i data-lucide="check" class="h-5 w-5 text-[#1D4ED8] mt-0.5"></i>
+                  <span>تأمين وحماية أساسية لموقعك</span>
+                </li>
+              </ul>
+
+              <div class="mt-8">
+                <div class="flex items-center justify-center gap-2 font-['Almarai'] text-xs text-[#6B7280]">
+                  <i data-lucide="gift" class="h-4 w-4 text-[#F97316]"></i>
+                  <span>هدايا مجانية في كل عقد:</span>
+                </div>
+                <ul class="mt-3 space-y-2 font-['Almarai'] text-xs text-[#16A34A] text-center">
+                  <li>دومين <span class="font-['Montserrat']">(.com)</span> هدية لأول سنة</li>
+                  <li>إصلاح مشاكل تجربة الزائر لموقعك</li>
+                </ul>
+              </div>
+
+              <a href="path-dominator.html" class="mt-8 inline-flex w-full items-center justify-center rounded-2xl bg-[#1D4ED8] px-5 py-3 font-['Almarai'] text-sm font-semibold text-white shadow-sm hover:opacity-95 transition">
+                اكتشف تفاصيل المسار
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="mt-10 text-center font-['Almarai'] text-xs text-[#6B7280]">
+          كل مشاريعنا بتم بعقود رسمية تضمن مواعيد التسليم، جودة الكود، وسرية بياناتك.
+        </p>
+      </section>
+
+      <!-- Portfolio -->
+      <section id="portfolio" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14 reveal-on-scroll">
+        <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6">
+          <div>
+            <div data-i18n="portfolio_label" class="font-['Montserrat'] text-xs font-medium text-[#6B7280]">Portfolio</div>
+            <h2 data-i18n="portfolio_title" class="mt-2 font-['Almarai'] text-2xl sm:text-3xl tracking-tight font-semibold text-[#111827]">
+                أعمال مختارة
+              </h2>
+            <p class="mt-3 font-['Almarai'] text-base sm:text-lg text-[#6B7280] max-w-2xl leading-relaxed">
+              نماذج لأسلوبنا: واجهات نظيفة، رسائل واضحة، وتجربة شراء مريحة.
+            </p>
+          </div>
+
+          <a href="#" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/70 border border-black/10 px-5 py-3 font-['Almarai'] text-sm font-semibold text-[#111827] shadow-sm hover:bg-white transition">
+            <span data-i18n="see_more">شاهد المزيد</span>
+            <i data-lucide="arrow-left" class="h-5 w-5 text-[#1D4ED8]"></i>
+          </a>
+        </div>
+
+        <div class="mt-8 grid gap-4 lg:grid-cols-3">
+          <article class="rounded-3xl border border-black/10 bg-white/60 shadow-sm overflow-hidden">
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <div data-i18n="tag_ecommerce" class="font-['Montserrat'] text-xs font-medium text-[#6B7280]">E-commerce</div>
+                <div class="inline-flex items-center gap-1 rounded-full bg-[#1D4ED8]/10 px-3 py-1 font-['Almarai'] text-xs text-[#1D4ED8]">
+                  <i data-lucide="shopping-bag" class="h-4 w-4"></i>
+                  <span>ملابس</span>
+                </div>
+              </div>
+              <h3 class="mt-3 font-['Almarai'] text-lg tracking-tight font-semibold text-[#111827]">متجر براند ناشئ</h3>
+              <p class="mt-2 font-['Almarai'] text-base text-[#6B7280] leading-relaxed">
+                صفحة رئيسية + صفحات منتج مركّزة على التحويل وتجربة موبايل ممتازة.
+              </p>
+            </div>
+            <div class="p-5 pt-0">
+              <div class="rounded-2xl border border-black/10 bg-white/70 h-40" style="background:
+                  linear-gradient(180deg, rgba(29,78,216,0.12), rgba(255,255,255,0.2)),
+                  repeating-linear-gradient(45deg, rgba(0,0,0,0.05) 0 1px, transparent 1px 14px);">
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <div data-i18n="conversion_focused" class="font-['Montserrat'] text-xs text-[#6B7280]">Conversion-focused</div>
+                <a data-i18n="order_like_this" class="font-['Almarai'] text-sm font-semibold text-[#1D4ED8] hover:opacity-90 transition" href="#contact">اطلب مثلها</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-3xl border border-black/10 bg-white/60 shadow-sm overflow-hidden">
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <div data-i18n="tag_landing" class="font-['Montserrat'] text-xs font-medium text-[#6B7280]">Landing Page</div>
+                <div class="inline-flex items-center gap-1 rounded-full bg-[#6B7280]/10 px-3 py-1 font-['Almarai'] text-xs text-[#6B7280]">
+                  <i data-lucide="layout-grid" class="h-4 w-4"></i>
+                  <span>UI/UX</span>
+                </div>
+              </div>
+              <h3 class="mt-3 font-['Almarai'] text-lg tracking-tight font-semibold text-[#111827]">صفحة هبوط لخدمة</h3>
+              <p class="mt-2 font-['Almarai'] text-base text-[#6B7280] leading-relaxed">
+                رسالة واضحة، أقسام قصيرة، وCTA قوي مع تتبع للأهداف.
+              </p>
+            </div>
+            <div class="p-5 pt-0">
+              <div class="rounded-2xl border border-black/10 bg-white/70 h-40" style="background:
+                  radial-gradient(45% 60% at 30% 30%, rgba(107,114,128,0.16), transparent 60%),
+                  linear-gradient(180deg, rgba(29,78,216,0.09), rgba(255,255,255,0.25));">
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <div data-i18n="clear_messaging" class="font-['Montserrat'] text-xs text-[#6B7280]">Clear messaging</div>
+                <a data-i18n="order_like_this" class="font-['Almarai'] text-sm font-semibold text-[#1D4ED8] hover:opacity-90 transition" href="#contact">اطلب مثلها</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-3xl border border-black/10 bg-white/60 shadow-sm overflow-hidden">
+            <div class="p-5">
+              <div class="flex items-center justify-between">
+                <div data-i18n="tag_marketing" class="font-['Montserrat'] text-xs font-medium text-[#6B7280]">Marketing</div>
+                <div class="inline-flex items-center gap-1 rounded-full bg-[#1D4ED8]/10 px-3 py-1 font-['Almarai'] text-xs text-[#1D4ED8]">
+                  <i data-lucide="target" class="h-4 w-4"></i>
+                  <span>نمو</span>
+                </div>
+              </div>
+              <h3 class="mt-3 font-['Almarai'] text-lg tracking-tight font-semibold text-[#111827]">حملة إطلاق براند</h3>
+              <p class="mt-2 font-['Almarai'] text-base text-[#6B7280] leading-relaxed">
+                محتوى + إعلانات + صفحة هبوط، بهدف مبيعات أول شهر بشكل مستدام.
+              </p>
+            </div>
+            <div class="p-5 pt-0">
+              <div class="rounded-2xl border border-black/10 bg-white/70 h-40" style="background:
+                  linear-gradient(135deg, rgba(29,78,216,0.14), rgba(107,114,128,0.08)),
+                  repeating-linear-gradient(to right, rgba(0,0,0,0.06) 0 1px, transparent 1px 18px);">
+              </div>
+              <div class="mt-4 flex items-center justify-between">
+                <div data-i18n="trackable_results" class="font-['Montserrat'] text-xs text-[#6B7280]">Trackable results</div>
+                <a data-i18n="order_like_this" class="font-['Almarai'] text-sm font-semibold text-[#1D4ED8] hover:opacity-90 transition" href="#contact">اطلب مثلها</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Estimator: احسب استثمارك -->
+      <section id="estimator" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14">
+        <div class="text-center mb-8">
+          <h2 class="font-['Almarai'] text-2xl sm:text-3xl font-semibold text-[#111827]">احسب استثمارك</h2>
+          <p class="mt-2 font-['Almarai'] text-sm text-[#6B7280] max-w-2xl mx-auto">اختار نوع الخدمة والمزايا المطلوبة للحصول على سعر تقريبي لحظي.</p>
+        </div>
+
+        <div class="grid gap-6 lg:grid-cols-3">
+          <div class="glass-card p-6">
+            <div class="font-['Almarai'] font-semibold mb-3">اختر نوع الخدمة</div>
+            <div class="grid gap-3">
+              <div class="card-select p-3 rounded-xl border border-black/8 flex items-center justify-between" data-type="website" data-base="800">
+                <span class="check-wrap" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <div class="font-['Almarai'] font-medium">موقع ويب</div>
+                  <div class="text-xs text-[#6B7280]">موقع عرض/شركة بسيط</div>
+                </div>
+                <div class="font-['Montserrat'] text-sm">$800</div>
+              </div>
+
+              <div class="card-select p-3 rounded-xl border border-black/8 flex items-center justify-between" data-type="app" data-base="2500">
+                <span class="check-wrap" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <div class="font-['Almarai'] font-medium">تطبيق موبايل</div>
+                  <div class="text-xs text-[#6B7280]">iOS/Android أو هجين</div>
+                </div>
+                <div class="font-['Montserrat'] text-sm">$2500</div>
+              </div>
+
+              <div class="card-select p-3 rounded-xl border border-black/8 flex items-center justify-between" data-type="store" data-base="1500">
+                <span class="check-wrap" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+                <div>
+                  <div class="font-['Almarai'] font-medium">متجر إلكتروني</div>
+                  <div class="text-xs text-[#6B7280]">دعم منتجات، دفع وشحن</div>
+                </div>
+                <div class="font-['Montserrat'] text-sm">$1500</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card p-6">
+            <div class="font-['Almarai'] font-semibold mb-3">اضف المميزات</div>
+            <div class="grid gap-2">
+              <label class="flex items-center gap-3"><input type="checkbox" class="feature" data-price="300"> <span class="font-['Almarai']">تصميم UI/UX (300$)</span></label>
+              <label class="flex items-center gap-3"><input type="checkbox" class="feature" data-price="500"> <span class="font-['Almarai']">خلفية (Backend) (500$)</span></label>
+              <label class="flex items-center gap-3"><input type="checkbox" class="feature" data-price="400"> <span class="font-['Almarai']">لوحة تحكم إدارية (400$)</span></label>
+              <label class="flex items-center gap-3"><input type="checkbox" class="feature" data-price="200"> <span class="font-['Almarai']">سيو SEO (200$)</span></label>
+              <label class="flex items-center gap-3"><input type="checkbox" class="feature" data-price="300"> <span class="font-['Almarai']">حملة تسويق أولية (300$)</span></label>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="font-['Almarai'] font-semibold mb-2">السعر التقريبي</div>
+              <div class="flex items-baseline gap-3">
+                <div class="price-value" id="estimateValue">$0</div>
+                <div class="small-muted">التكلفة المبدئية (تقريبية)</div>
+              </div>
+              <div class="mt-4 text-xs text-[#6B7280]">يتم احتساب السعر افتراضياً. للمزيد من الدقة تواصل معنا.</div>
+            </div>
+
+            <div class="est-actions mt-6">
+              <button id="calcBtn" class="w-full mb-3 inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 font-['Almarai'] text-sm font-semibold bg-[#1D4ED8] text-white">احسب الآن</button>
+              <button id="waBtn" class="w-full inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 font-['Almarai'] text-sm font-semibold whatsapp-btn">أرسل عبر واتساب</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14 reveal-on-scroll">
+        <div>
+          <div data-i18n="testimonials_label" class="font-['Montserrat'] text-xs font-medium text-[#6B7280]">Testimonials</div>
+          <h2 class="mt-2 font-['Almarai'] text-2xl sm:text-3xl tracking-tight font-semibold text-[#111827]">
+            آراء عملاء
+          </h2>
+          <p class="mt-3 font-['Almarai'] text-base sm:text-lg text-[#6B7280] max-w-2xl leading-relaxed">
+            شهادات مختصرة، تركّز على الجودة والالتزام والنتائج.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-4 lg:grid-cols-3">
+          <figure class="rounded-3xl border border-black/10 bg-white/60 p-6 shadow-sm">
+            <div class="flex items-start justify-between gap-4">
+              <div class="font-['Almarai'] text-sm font-semibold text-[#111827]">صاحب براند ملابس</div>
+              <div class="flex items-center gap-1 text-[#1D4ED8]">
+                <i data-lucide="star" class="h-4 w-4"></i>
+                <i data-lucide="star" class="h-4 w-4"></i>
+                <i data-lucide="star" class="h-4 w-4"></i>
+                <i data-lucide="star" class="h-4 w-4"></i>
+                <i data-lucide="star" class="h-4 w-4"></i>
+              </div>
+            </div>
+            <blockquote class="mt-4 font-['Almarai'] text-base text-[#6B7280] leading-relaxed">
+              "التصميم كان نظيف وواضح، والصفحة محسّنة للموبايل بشكل ممتاز. فرق معنا في الطلبات."
+            </blockquote>
+            <figcaption class="mt-5 flex items-center gap-3">
+              <div class="h-10 w-10 rounded-2xl bg-[#1D4ED8]/10 grid place-items-center">
+                <span class="font-['Montserrat'] font-semibold text-sm text-[#1D4ED8] tracking-tight">BV</span>
+              </div>
+              <div class="leading-tight">
+                <div class="font-['Montserrat'] text-xs font-medium text-[#111827]">Brand Owner</div>
+                <div class="font-['Montserrat'] text-xs text-[#6B7280]">E-commerce</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="rounded-3xl border border-black/10 bg-white/60 p-6 shadow-sm">
+            <div class="flex items-start justify-between gap-4">
+              <div class="font-['Almarai'] text-sm font-semibold text-[#111827]">مدير تسويق</div>
+              <div class="flex items-center gap-1 text-[#1D4ED8]">
+                <i data-lucide="star" class="h-4 w-4"></i>
+                <i data-lucide="star" class="h-4 w-4"></i>
+                <i data-lucide="star" class="h-4 w-4"></i>
+                <i data-lucide="star" class="h-4 w-4"></i>
+                <i data-lucide="star" class="h-4 w-4"></i>
+              </div>
+            </div>
+            <blockquote class="mt-4 font-['Almarai'] text-base text-[#6B7280] leading-relaxed">
+              "العمل منظم والتسليم سريع. الأهم إن الرسالة التسويقية كانت مركزة ومقنعة."
+            </blockquote>
+            <figcaption class="mt-5 flex items-center gap-3">
+              <div class="h-10 w-10 rounded-2xl bg-[#6B7280]/10 grid place-items-center">
+                <span class="font-['Montserrat'] font-semibold text-sm text-[#6B7280] tracking-tight">MM</span>
+              </div>
+              <div class="leading-tight">
+                <div class="font-['Montserrat'] text-xs font-medium text-[#111827]">Marketing Lead</div>
+                <div class="font-['Montserrat'] text-xs text-[#6B7280]">Campaigns</div>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="rounded-3xl border border-black/10 bg-white/60 p-6 shadow-sm">
+            <div class="flex items-start justify-between gap-4">
+              <div class="font-['Almarai'] text-sm font-semibold text-[#111827]">صاحب مشروع</div>
+              <div class="flex items-center gap-1 text-[#1D4ED8]">
+                <i data-lucide="star" class="h-4 w-4"></i>
+                <i data-lucide="star" class="h-4 w-4"></i>
+                <i data-lucide="star" class="h-4 w-4"></i>
+                <i data-lucide="star" class="h-4 w-4"></i>
+                <i data-lucide="star" class="h-4 w-4"></i>
+              </div>
+            </div>
+            <blockquote class="mt-4 font-['Almarai'] text-base text-[#6B7280] leading-relaxed">
+              "تجربة استخدام مريحة ومساحات بيضاء ممتازة. حسّيت بالاحتراف من أول نسخة."
+            </blockquote>
+            <figcaption class="mt-5 flex items-center gap-3">
+              <div class="h-10 w-10 rounded-2xl bg-[#1D4ED8]/10 grid place-items-center">
+                <span class="font-['Montserrat'] font-semibold text-sm text-[#1D4ED8] tracking-tight">SP</span>
+              </div>
+              <div class="leading-tight">
+                <div class="font-['Montserrat'] text-xs font-medium text-[#111827]">Small Business</div>
+                <div class="font-['Montserrat'] text-xs text-[#6B7280]">Website</div>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16 reveal-on-scroll">
+        <div class="rounded-3xl border border-black/10 bg-white/60 shadow-sm overflow-hidden">
+          <div class="grid lg:grid-cols-2">
+            <div class="p-6 sm:p-8">
+              <div data-i18n="contact_label" class="font-['Montserrat'] text-xs font-medium text-[#6B7280]">Contact</div>
+              <h2 data-i18n="contact_title" class="mt-2 font-['Almarai'] text-2xl sm:text-3xl tracking-tight font-semibold text-[#111827]">
+                خلّنا نبدأ بخطوة بسيطة
+              </h2>
+              <p data-i18n="contact_sub" class="mt-3 font-['Almarai'] text-base sm:text-lg text-[#6B7280] leading-relaxed max-w-xl">
+                اترك بياناتك واحتياجك، ونرجع لك بتصور سريع وخطة مناسبة لميزانيتك.
+              </p>
+
+              <div class="mt-7 grid gap-3">
+                <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+                  <div class="flex items-center gap-3">
+                    <div class="h-10 w-10 rounded-2xl bg-[#1D4ED8]/10 grid place-items-center">
+                      <i data-lucide="clock" class="h-5 w-5 text-[#1D4ED8]"></i>
+                    </div>
+                    <div>
+                      <div class="font-['Almarai'] text-sm font-semibold text-[#111827]">رد سريع</div>
+                      <div class="font-['Almarai'] text-xs text-[#6B7280]">خلال 24–48 ساعة عمل</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rounded-2xl border border-black/10 bg-white/70 p-4">
+                  <div class="flex items-center gap-3">
+                    <div class="h-10 w-10 rounded-2xl bg-[#6B7280]/10 grid place-items-center">
+                      <i data-lucide="shield-check" class="h-5 w-5 text-[#6B7280]"></i>
+                    </div>
+                    <div>
+                      <div class="font-['Almarai'] text-sm font-semibold text-[#111827]">احترافية ووضوح</div>
+                      <div class="font-['Almarai'] text-xs text-[#6B7280]">بنود ومخرجات محددة من البداية</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8 border-t lg:border-t-0 lg:border-r border-black/10" style="background:
+                radial-gradient(60% 70% at 60% 20%, rgba(29,78,216,0.14), transparent 60%),
+                linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.35));">
+              <form id="contactForm" class="grid gap-4" autocomplete="on">
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label data-i18n="name_label" class="block font-['Almarai'] text-xs text-[#6B7280] mb-2" for="name">الاسم</label>
+                    <input data-i18n="name_placeholder" id="name" name="name" type="text" required="" class="w-full rounded-2xl border border-black/10 bg-white/80 px-4 py-3 font-['Almarai'] text-sm text-[#111827] placeholder:text-[#6B7280]/70 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/25" placeholder="اسمك">
+                  </div>
+                  <div>
+                    <label data-i18n="company_label" class="block font-['Almarai'] text-xs text-[#6B7280] mb-2" for="company">البراند/الشركة</label>
+                    <input data-i18n="company_placeholder" id="company" name="company" type="text" class="w-full rounded-2xl border border-black/10 bg-white/80 px-4 py-3 font-['Almarai'] text-sm text-[#111827] placeholder:text-[#6B7280]/70 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/25" placeholder="اختياري">
+                  </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label data-i18n="email_label" class="block font-['Montserrat'] text-xs text-[#6B7280] mb-2" for="email">Email</label>
+                    <input data-i18n="email_placeholder" id="email" name="email" type="email" required="" class="w-full rounded-2xl border border-black/10 bg-white/80 px-4 py-3 font-['Montserrat'] text-sm text-[#111827] placeholder:text-[#6B7280]/70 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/25" placeholder="name@brand.com">
+                  </div>
+                  <div>
+                    <label data-i18n="phone_label" class="block font-['Almarai'] text-xs text-[#6B7280] mb-2" for="phone">رقم التواصل</label>
+                    <input data-i18n="phone_placeholder" id="phone" name="phone" type="tel" class="w-full rounded-2xl border border-black/10 bg-white/80 px-4 py-3 font-['Almarai'] text-sm text-[#111827] placeholder:text-[#6B7280]/70 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/25" placeholder="اختياري">
+                  </div>
+                </div>
+
+                <div>
+                  <label data-i18n="message_label" class="block font-['Almarai'] text-xs text-[#6B7280] mb-2" for="message">وش تحتاج بالضبط؟</label>
+                  <textarea data-i18n="message_placeholder" id="message" name="message" rows="5" required="" class="w-full resize-none rounded-2xl border border-black/10 bg-white/80 px-4 py-3 font-['Almarai'] text-sm text-[#111827] placeholder:text-[#6B7280]/70 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/25" placeholder="مثال: متجر ملابس + تصميم UI/UX + حملة إطلاق"></textarea>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-3 sm:items-center sm:justify-between">
+                  <button id="sendBtn" type="submit" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-[#1D4ED8] px-5 py-3 font-['Almarai'] text-sm font-semibold text-white shadow-sm hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-[#1D4ED8]/35 focus:ring-offset-2 focus:ring-offset-white transition">
+                    <span data-i18n="send_request">إرسال الطلب</span>
+                    <i data-lucide="send" class="h-5 w-5"></i>
+                  </button>
+
+                  <div id="formNote" data-i18n="form_note" class="hidden rounded-2xl border border-black/10 bg-white/80 px-4 py-3 font-['Almarai'] text-xs text-[#6B7280]">
+                    تم استلام رسالتك (عرض تجريبي). سنرجع لك قريباً.
+                  </div>
+                </div>
+
+                <div class="mt-1 font-['Almarai'] text-xs text-[#6B7280]">
+                  بالضغط على "إرسال الطلب" أنت توافق على التواصل معك بخصوص الخدمة فقط.
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-black/5">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+          <div class="flex items-center gap-3">
+            <div class="h-9 w-9 rounded-xl bg-[#F9F6EE] text-white grid place-items-center shadow-sm">
+              <img src="assets/logo.png" alt="SV" class="h-6 w-6 object-contain" onerror="this.style.display='none'">
+            </div>
+            <div>
+              <div class="font-['Montserrat'] font-medium tracking-tight text-sm text-[#111827]">
+                skinkvision<span class="text-[#6B7280]">
+              </div>
+              <div class="font-['Almarai'] text-xs text-[#6B7280]">تصميم • تطوير • تسويق</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 font-['Almarai'] text-xs text-[#6B7280]">
+            <a data-i18n="nav_services" href="#services" class="rounded-lg px-3 py-2 hover:bg-black/5 transition">خدماتنا</a>
+            <a data-i18n="nav_portfolio" href="#portfolio" class="rounded-lg px-3 py-2 hover:bg-black/5 transition">أعمالنا</a>
+            <a data-i18n="nav_contact" href="#contact" class="rounded-lg px-3 py-2 hover:bg-black/5 transition">اتصل بنا</a>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div data-i18n-html="true" data-i18n="copyright" class="font-['Montserrat'] text-xs text-[#6B7280]">
+            © <span id="year"></span> Skink Vision. All rights reserved.
+          </div>
+          <div data-i18n="footer_tagline" class="font-['Almarai'] text-xs text-[#6B7280]">
+            واجهة خفيفة وسريعة التحميل، مناسبة لكل الأجهزة.
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Lucide init (1.5 stroke width)
+    lucide.createIcons({ attrs: { "stroke-width": "1.5" } });
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function setMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      const icon = menuBtn.querySelector('[data-lucide]');
+      if (icon) icon.setAttribute('data-lucide', open ? 'x' : 'menu');
+      lucide.createIcons({ attrs: { "stroke-width": "1.5" } });
+    }
+
+    menuBtn?.addEventListener('click', () => {
+      const open = menuBtn.getAttribute('aria-expanded') !== 'true';
+      setMenu(open);
+    });
+
+    mobileMenu?.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => setMenu(false));
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Contact form demo behavior
+    const contactForm = document.getElementById('contactForm');
+    const formNote = document.getElementById('formNote');
+    contactForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formNote.classList.remove('hidden');
+      contactForm.querySelectorAll('input, textarea, button').forEach(el => {
+        if (el.tagName.toLowerCase() !== 'button') el.value = '';
+      });
+      setTimeout(() => formNote.classList.add('hidden'), 4500);
+    });
+
+    // Language and Theme toggles
+    const langBtn = document.getElementById('langBtn');
+    const langLabel = document.getElementById('langLabel');
+    const themeBtn = document.getElementById('themeBtn');
+    const themeIcon = document.getElementById('themeIcon');
+
+    const ELEMENTS = document.querySelectorAll('[data-i18n]');
+
+    const translations = {
+      en: {
+        nav_home: 'Home',
+        nav_services: 'Services',
+        nav_portfolio: 'Portfolio',
+        nav_contact: 'Contact',
+        badge: 'Skink Vision • Digital solutions for brands',
+        hero_title: 'We shape your vision.. <span class="text-[#1D4ED8]">to fit the market</span>',
+        hero_sub: 'We build your digital identity using the latest UI/UX and development techniques, ensuring sustainable growth.',
+        discover_services: 'Discover services',
+        see_portfolio: 'See our work',
+        services_title: "How we'll start working together?",
+        services_sub: "We don't sell canned packages; we design solutions that fit your project size. We'll sign an agreement outlining costs and support.",
+        portfolio_title: 'Selected work',
+        portfolio_label: 'Portfolio',
+        tag_ecommerce: 'E-commerce',
+        tag_landing: 'Landing Page',
+        tag_marketing: 'Marketing',
+        conversion_focused: 'Conversion-focused',
+        clear_messaging: 'Clear messaging',
+        trackable_results: 'Trackable results',
+        order_like_this: 'Order similar',
+        testimonials_label: 'Testimonials',
+        see_more: 'See more',
+        contact_label: 'Contact',
+        contact_title: "Let's start with a simple step",
+        contact_sub: 'Leave your details and needs, and we will return with a quick concept and plan that fits your budget.',
+        name_label: 'Name',
+        name_placeholder: 'Your name',
+        company_label: 'Brand / Company',
+        company_placeholder: 'Optional',
+        email_label: 'Email',
+        email_placeholder: 'name@brand.com',
+        phone_label: 'Phone',
+        phone_placeholder: 'Optional',
+        message_label: 'What do you need?',
+        message_placeholder: 'Example: Clothing store + UI/UX + Launch campaign',
+        send_request: 'Send request',
+        form_note: "Your message has been received (demo). We'll get back to you soon.",
+        prices: 'Pricing',
+        approach_label: 'Approach',
+        approach_text: 'Minimal • Clear • Scalable',
+        focus_label: 'Focus',
+        focus_text: 'Conversion + Trust + Speed',
+        brand_dashboard: 'Brand Dashboard',
+        sales_growth: 'Sales growth',
+        week_over_week: 'Week over week',
+        ux: 'User Experience',
+        ux_sub: 'Improve conversion',
+        performance: 'Performance',
+        performance_sub: 'Lightweight load',
+        portfolio_title: 'Selected work',
+        order_like_this: 'Order similar',
+        conversion_focused: 'Conversion-focused',
+        clear_messaging: 'Clear messaging',
+        trackable_results: 'Trackable results',
+        copyright: '© <span id="year"></span> Skink Vision. All rights reserved.',
+        footer_tagline: 'Lightweight, fast-loading UI suitable for all devices.'
+      },
+      ar: {
+        nav_home: 'الرئيسية',
+        nav_services: 'خدماتنا',
+        nav_portfolio: 'أعمالنا',
+        nav_contact: 'اتصل بنا',
+        badge: 'Skink Vision • حلول رقمية للبراندات',
+        hero_title: 'نشكل رؤيتك.. <span class="text-[#1D4ED8]">لتناسب السوق</span>',
+        hero_sub: 'نحن نبني هويتك الرقمية باستخدام أحدث تقنيات الـ UI/UX والبرمجة، لضمان نمو مستدام.',
+        discover_services: 'اكتشف خدماتنا',
+        see_portfolio: 'شاهد أمثلة أعمالنا',
+        services_title: 'هنبدأ شغل مع بعض إزاي؟',
+        services_sub: 'احنا مش بنبيع باقات معلّبة؛ احنا بنصمم حلول تناسب حجم مشروعك بالظبط. بنمضي معاك عقد رسمي يضمن حقك، ويوضح تكلفة التأسيس والمصاريف الشهرية للدعم.',
+        portfolio_title: 'أعمال مختارة',
+        portfolio_label: 'Portfolio',
+        tag_ecommerce: 'E-commerce',
+        tag_landing: 'Landing Page',
+        tag_marketing: 'Marketing',
+        conversion_focused: 'Conversion-focused',
+        clear_messaging: 'Clear messaging',
+        trackable_results: 'Trackable results',
+        order_like_this: 'اطلب مثلها',
+        testimonials_label: 'Testimonials',
+        see_more: 'شاهد المزيد',
+        contact_label: 'Contact',
+        contact_title: 'خلّنا نبدأ بخطوة بسيطة',
+        contact_sub: 'اترك بياناتك واحتياجك، ونرجع لك بتصور سريع وخطة مناسبة لميزانيتك.',
+        name_label: 'الاسم',
+        name_placeholder: 'اسمك',
+        company_label: 'البراند/الشركة',
+        company_placeholder: 'اختياري',
+        email_label: 'Email',
+        email_placeholder: 'name@brand.com',
+        phone_label: 'رقم التواصل',
+        phone_placeholder: 'اختياري',
+        message_label: 'وش تحتاج بالضبط؟',
+        message_placeholder: 'مثال: متجر ملابس + تصميم UI/UX + حملة إطلاق',
+        send_request: 'إرسال الطلب',
+        form_note: 'تم استلام رسالتك (عرض تجريبي). سنرجع لك قريباً.',
+        prices: 'الأسعار',
+        approach_label: 'Approach',
+        approach_text: 'Minimal • واضح • قابل للتوسع',
+        focus_label: 'Focus',
+        focus_text: 'تحويل + ثقة + سرعة',
+        brand_dashboard: 'Brand Dashboard',
+        sales_growth: 'نمو المبيعات',
+        week_over_week: 'Week over week',
+        ux: 'تجربة مستخدم',
+        ux_sub: 'تحسين التحويل',
+        performance: 'الأداء',
+        performance_sub: 'تحميل خفيف',
+        portfolio_title: 'أعمال مختارة',
+        copyright: '© <span id="year"></span> Skink Vision. All rights reserved.',
+        footer_tagline: 'واجهة خفيفة وسريعة التحميل، مناسبة لكل الأجهزة.'
+      }
+    };
+
+    function applyTranslations(lang) {
+      ELEMENTS.forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (!key) return;
+        const text = translations[lang] && translations[lang][key];
+        if (!text) return;
+        if (el.getAttribute('data-i18n-html') === 'true') {
+          el.innerHTML = text;
+        } else if (el.tagName.toLowerCase() === 'input' || el.tagName.toLowerCase() === 'textarea') {
+          el.placeholder = text;
+        } else {
+          el.textContent = text;
+        }
+      });
+    }
+
+    function setDirection(lang) {
+      if (lang === 'ar') {
+        document.documentElement.setAttribute('dir', 'rtl');
+        document.documentElement.setAttribute('lang', 'ar');
+      } else {
+        document.documentElement.setAttribute('dir', 'ltr');
+        document.documentElement.setAttribute('lang', 'en');
+      }
+    }
+
+    function updateLangUI(lang) {
+      langLabel.textContent = (lang === 'ar') ? 'EN' : 'ع';
+      applyTranslations(lang);
+      // ensure the year span remains populated after translations that use innerHTML
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+      setDirection(lang);
+      lucide.createIcons({ attrs: { 'stroke-width': '1.5' } });
+    }
+
+    const LANG_KEY = 'skink-lang';
+    const THEME_KEY = 'skink-theme';
+
+    // Theme handling: toggles a `dark` class on documentElement
+    function setTheme(theme) {
+      const logo = document.getElementById('brandLogo');
+      const favicon = document.getElementById('favicon');
+      const metaTheme = document.getElementById('themeColor');
+      if (theme === 'dark') {
+        document.documentElement.classList.add('dark');
+        if (themeIcon) themeIcon.setAttribute('data-lucide', 'moon');
+        if (logo && logo.dataset && logo.dataset.darkSrc) logo.src = logo.dataset.darkSrc;
+        if (favicon && favicon.dataset && favicon.dataset.darkSrc) favicon.href = favicon.dataset.darkSrc;
+        if (metaTheme) metaTheme.setAttribute('content', '#030712');
+      } else {
+        document.documentElement.classList.remove('dark');
+        if (themeIcon) themeIcon.setAttribute('data-lucide', 'sun');
+        if (logo && logo.dataset && logo.dataset.lightSrc) logo.src = logo.dataset.lightSrc;
+        if (favicon && favicon.dataset && favicon.dataset.lightSrc) favicon.href = favicon.dataset.lightSrc;
+        if (metaTheme) metaTheme.setAttribute('content', '#F9F6EE');
+      }
+      localStorage.setItem(THEME_KEY, theme);
+      // refresh lucide icons (ensure icon changes applied)
+      try{ lucide.createIcons({ attrs: { 'stroke-width': '1.5' } }); }catch(e){}
+    }
+
+    // Init language and theme from localStorage (or defaults)
+    (function initPreferences(){
+      const savedLang = localStorage.getItem(LANG_KEY) || 'ar';
+      updateLangUI(savedLang);
+      const savedTheme = localStorage.getItem(THEME_KEY) || 'light';
+      setTheme(savedTheme);
+    })();
+
+    // Cinematic reveal-on-scroll using IntersectionObserver with stagger
+    (function revealOnScroll(){
+      const elements = Array.from(document.querySelectorAll('.reveal-on-scroll, .hero-reveal'));
+      if (!elements.length) return;
+      const obs = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // stagger based on index for cinematic feel
+            const idx = elements.indexOf(entry.target);
+            const delay = (idx % 6) * 80;
+            setTimeout(() => {
+              entry.target.classList.add('show');
+            }, delay);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -12% 0px' });
+      elements.forEach(el => obs.observe(el));
+    })();
+
+    // Smart navbar: hide on scroll down, show on scroll up
+    (function smartNavbar(){
+      const headerEl = document.querySelector('header');
+      if (!headerEl) return;
+      let lastY = window.pageYOffset || 0;
+      let ticking = false;
+      const delta = 10;
+
+      function onScroll(){
+        const current = window.pageYOffset || 0;
+        // add scrolled state for shadow/background
+        if (current > 10) headerEl.classList.add('scrolled'); else headerEl.classList.remove('scrolled');
+        if (Math.abs(current - lastY) <= delta) return;
+        if (current > lastY && current > 120) {
+          headerEl.classList.add('header-hidden');
+        } else {
+          headerEl.classList.remove('header-hidden');
+        }
+        lastY = current <= 0 ? 0 : current;
+        ticking = false;
+      }
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(onScroll);
+          ticking = true;
+        }
+      }, { passive: true });
+    })();
+
+    // Button handlers
+    langBtn?.addEventListener('click', () => {
+      const current = localStorage.getItem(LANG_KEY) || 'ar';
+      const next = current === 'ar' ? 'en' : 'ar';
+      localStorage.setItem(LANG_KEY, next);
+      updateLangUI(next);
+    });
+
+    themeBtn?.addEventListener('click', () => {
+      const current = localStorage.getItem(THEME_KEY) || 'light';
+      const next = current === 'light' ? 'dark' : 'light';
+      setTheme(next);
+    });
+
+    // Trigger hero title reveal on load
+    window.addEventListener('load', () => {
+      const heroTitle = document.querySelector('.hero-reveal');
+      if (heroTitle) setTimeout(() => heroTitle.classList.add('show'), 120);
+    });
+
+    // Thin scroll progress bar update
+    (function progressBar(){
+      const bar = document.getElementById('scrollProgress');
+      if (!bar) return;
+      let ticking = false;
+      function update(){
+        const doc = document.documentElement;
+        const scrollTop = doc.scrollTop || document.body.scrollTop;
+        const height = doc.scrollHeight - doc.clientHeight;
+        const pct = height > 0 ? (scrollTop/height)*100 : 0;
+        bar.style.width = pct + '%';
+        ticking = false;
+      }
+      window.addEventListener('scroll', () => {
+        if (!ticking) { window.requestAnimationFrame(update); ticking = true; }
+      }, { passive: true });
+      // set initial
+      update();
+    })();
+
+    // Estimator logic
+    (function estimator(){
+      const typeCards = document.querySelectorAll('.card-select');
+      const features = document.querySelectorAll('.feature');
+      const estimateEl = document.getElementById('estimateValue');
+      const calcBtn = document.getElementById('calcBtn');
+      const waBtn = document.getElementById('waBtn');
+      let selectedType = null;
+      let currentValue = 0;
+
+      function getSelectedBase(){
+        if (!selectedType) return 0;
+        return Number(selectedType.dataset.base || 0);
+      }
+
+      function computeTotal(){
+        let total = getSelectedBase();
+        features.forEach(f => { if (f.checked) total += Number(f.dataset.price || 0); });
+        return total;
+      }
+
+      function animateCounter(to){
+        const from = currentValue;
+        const duration = 900;
+        const start = performance.now();
+        function easeOutCubic(t){ return 1 - Math.pow(1 - t, 3); }
+        function step(now){
+          const t = Math.min(1, (now - start)/duration);
+          const eased = easeOutCubic(t);
+          const val = Math.round(from + (to - from)*eased);
+          estimateEl.textContent = '$' + val.toLocaleString();
+          if (t < 1) requestAnimationFrame(step);
+          else currentValue = to;
+        }
+        requestAnimationFrame(step);
+      }
+
+      typeCards.forEach(card => {
+        card.addEventListener('click', () => {
+          typeCards.forEach(c => c.classList.remove('selected'));
+          card.classList.add('selected');
+          selectedType = card;
+          const newTotal = computeTotal();
+          animateCounter(newTotal);
+        });
+      });
+
+      features.forEach(f => f.addEventListener('change', () => {
+        const newTotal = computeTotal();
+        animateCounter(newTotal);
+      }));
+
+      calcBtn?.addEventListener('click', (e) => {
+        e.preventDefault();
+        const total = computeTotal();
+        animateCounter(total);
+      });
+
+      waBtn?.addEventListener('click', () => {
+        const total = computeTotal();
+        const type = selectedType ? selectedType.dataset.type : 'غير محدد';
+        const selectedFeatures = Array.from(features).filter(f=>f.checked).map(f => f.nextSibling?.textContent?.trim() || f.getAttribute('data-label') || 'feature');
+        const msg = `استفسار حساب استثمار%0Aنوع الخدمة: ${type}%0Aالمميزات: ${selectedFeatures.join(', ') || 'لا يوجد'}%0Aالسعر التقريبي: $${total}`;
+        // open WhatsApp share (opens contact picker if no number provided)
+        window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank');
+      });
+    })();
+  </script>
+
+    <style>
+      /* Footer pill bar */
+      .site-footer-bar{max-width:1100px;margin:28px auto 56px;background:#F9F6EE;border-radius:999px;padding:12px 18px;box-shadow:0 18px 60px rgba(2,6,23,0.06);border:1px solid rgba(0,0,0,0.04);}
+      .site-footer-bar .left, .site-footer-bar .center, .site-footer-bar .right{display:flex;align-items:center;gap:12px}
+      .site-footer-bar .center{flex:1;justify-content:center}
+      .site-footer-bar a{color:#1D4ED8;text-decoration:none;font-weight:600}
+      .site-footer-bar .brand-small{display:inline-flex;align-items:center;gap:8px}
+      .site-footer-bar .brand-small img{height:30px;width:30px;border-radius:8px}
+      .site-footer-bar .cta{background:#1D4ED8;color:#fff;padding:10px 14px;border-radius:999px;font-weight:700}
+      @media(max-width:720px){ .site-footer-bar{padding:14px 12px;flex-direction:column;gap:10px} .site-footer-bar .center{order:3} .site-footer-bar .right{order:2} }
+      .dark .site-footer-bar{background:rgba(3,7,18,0.72);border-color:rgba(255,255,255,0.04);box-shadow:0 12px 40px rgba(2,6,23,0.4)}
+      .dark .site-footer-bar a{color:#9bd1ff}
+    </style>
+
+    <footer class="site-footer-bar" role="contentinfo">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div class="left">
+          <a href="#contact" class="cta">ابدأ مشروعك</a>
+        </div>
+        <div class="center" aria-label="footer navigation">
+          <nav class="flex gap-6 text-sm">
+            <a href="skink.html">الرئيسية</a>
+            <a href="plans.html">المسارات</a>
+            <a href="portfolio.html">الأعمال</a>
+            <a href="#contact">تواصل معنا</a>
+          </nav>
+        </div>
+        <div class="right">
+          <div class="brand-small">
+            <img src="assets/logo.png" alt="SV">
+            <div style="font-size:13px;color:#6B7280">Skink Vision<span style="display:block;font-size:11px;color:#9fb0c7">تصميم • تطوير • تسويق</span></div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+  <script>
+    // small shared behaviors for whole site
+    document.addEventListener('DOMContentLoaded', ()=>{
+      // ensure lucide icons are rendered
+      try{ if (window.lucide) lucide.createIcons(); }catch(e){}
+      // set footer year
+      const y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+    });
+    // header scrolled class
+    const headerEl = document.querySelector('header'); if (headerEl) window.addEventListener('scroll', ()=> headerEl.classList.toggle('scrolled', window.scrollY>18));
+    // intercept links for fade transitions
+    document.querySelectorAll('a[href]').forEach(a=>{
+      const href = a.getAttribute('href');
+      if (!href || href.startsWith('#') || !href.endsWith('.html')) return;
+      a.addEventListener('click', e=>{ e.preventDefault(); document.body.classList.add('fade-out'); setTimeout(()=> location.href = href, 260); });
+    });
+  </script>
+
+</body></html>

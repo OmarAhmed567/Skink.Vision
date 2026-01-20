@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dominator — Skink Vision</title>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body{font-family:Almarai;margin:0;padding:24px;background:#030712;color:#e6eef8}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .container{max-width:900px;margin-inline:auto}
+    .panel{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));backdrop-filter:blur(12px);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+    .why{margin-top:12px;color:#cfe8ff}
+    .timeline{margin-top:16px}
+    .v-timeline{position:relative;padding-left:18px;border-left:2px solid rgba(255,255,255,0.04)}
+    .v-item{position:relative;padding:10px 12px;margin-bottom:12px}
+    .v-item .dot{position:absolute;left:-11px;top:12px;width:12px;height:12px;border-radius:999px;background:rgba(255,255,255,0.06);display:inline-block}
+    .v-item.active .dot{background:var(--brand,#1D4ED8)}
+    .details{margin-top:14px;background:rgba(255,255,255,0.02);padding:12px;border-radius:8px;overflow:hidden;max-height:0;transition:max-height .36s ease}
+    .details.open{max-height:420px}
+    .slide-content{transform:translateY(-6px);opacity:0;transition:opacity .34s ease, transform .34s ease}
+    .details.open .slide-content{transform:none;opacity:1}
+    body.fade-out{opacity:0;transition:opacity .28s ease}
+    #site-header{position:sticky;top:0;z-index:80;backdrop-filter:blur(10px);background:transparent;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    #site-header.scrolled{background:rgba(3,7,18,0.6);box-shadow:0 12px 30px rgba(2,6,23,0.6)}
+    a:hover, button:hover{transform:translateY(-3px) scale(1.02);transition:transform .18s}
+  </style>
+</head>
+<body>
+  <header id="site-header">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <div class="brand"><a href="skink.html" class="brand-link" style="color:var(--brand,#1D4ED8);font-weight:700;text-decoration:none">Skink Vision</a></div>
+      <nav class="flex items-center gap-4">
+        <a href="skink.html">الرئيسية</a>
+        <a href="plans.html">المسارات</a>
+        <a href="portfolio.html">الأعمال</a>
+        <a href="skink.html#contact">تواصل معنا</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="page" class="page container">
+    <article class="panel">
+      <h1 class="text-2xl font-bold">Dominator</h1>
+      <p class="text-sm text-gray-400">حل شامل للشركات الكبيرة التي تحتاج حلولًا مخصصة وقابلة للتوسع.</p>
+
+      <section class="why">
+        <h2 class="font-semibold">لماذا تختار هذا المسار؟</h2>
+        <p>مناسب للمنظمات الكبيرة التي تحتاج هندسة قابلة للتوسع، أمن متقدم، ونظام تكامل مخصص.</p>
+      </section>
+
+      #site-header{position:sticky;top:0;z-index:80;backdrop-filter:blur(10px);background:transparent;padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.03);}
+      #site-header.scrolled{background:rgba(3,7,18,0.6);box-shadow:0 12px 30px rgba(2,6,23,0.6);}
+        <div class="timeline">
+          <div class="v-timeline" id="vsteps">
+            <div class="v-item" data-i="0"><span class="dot"></span><strong>اتفاق تقني</strong><div class="text-sm text-gray-400">أسبوع 0-1</div></div>
+            <div class="v-item" data-i="1"><span class="dot"></span><strong>تصميم معماري</strong><div class="text-sm text-gray-400">أسبوع 2-4</div></div>
+    <div id="scrollProgress" aria-hidden="true" style="position:fixed;inset:0 0 auto 0;height:3px;z-index:80;background:linear-gradient(90deg,var(--brand,#1D4ED8),#7C3AED);width:0%;transition:width 160ms linear"></div>
+    <div class="pointer-events-none fixed inset-0 opacity-[0.22]"><div class="absolute inset-0" style="background-image:linear-gradient(to right, rgba(37,99,235,0.08) 1px, transparent 1px),linear-gradient(to bottom, rgba(37,99,235,0.08) 1px, transparent 1px);background-size: 3.5rem 3.5rem;mask-image: radial-gradient(70% 60% at 50% 18%, black 35%, transparent 72%);"></div></div>
+            <div class="v-item" data-i="2"><span class="dot"></span><strong>تطوير وبناء</strong><div class="text-sm text-gray-400">أسابيع 5-12</div></div>
+            <div class="v-item" data-i="3"><span class="dot"></span><strong>اختبارات أداء</strong><div class="text-sm text-gray-400">أسابيع 13-16</div></div>
+            <div class="v-item" data-i="4"><span class="dot"></span><strong>نشر وتجهيز</strong><div class="text-sm text-gray-400">أسابيع 17-20</div></div>
+          </div>
+        </div>
+        <div id="detail" class="details">اضغط على أي مرحلة لعرض التفاصيل.</div>
+      </section>
+
+      <section class="mt-4">
+        <h3 class="font-semibold">التقنيات المقترحة</h3>
+        <p>Microservices, Kubernetes, CI/CD, Custom infra</p>
+      </section>
+
+      <section class="mt-4">
+        <h3 class="font-semibold">مشاريع مشابهة تم تنفيذها بهذا المسار</h3>
+        <p class="text-sm"><a href="portfolio.html" class="glass-small">عرض مشاريع مشابهة في معرض الأعمال</a></p>
+      </section>
+    </article>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.getElementById('page').classList.add('show');
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('year')?.textContent = new Date().getFullYear();
+    });
+    document.querySelectorAll('a[href]').forEach(a=>{
+      const href = a.getAttribute('href'); if (!href.startsWith('#') && href.endsWith('.html')) a.addEventListener('click', (e)=>{ e.preventDefault(); document.body.classList.add('fade-out'); setTimeout(()=> location.href = href, 240); });
+    });
+    // timeline: slide-down details
+    const items = document.querySelectorAll('.v-item');
+    const detail = document.getElementById('detail');
+    const notes = [
+      'اتفاق تقني ومخطط المشروع — أسبوع 0-1: تحديد متطلبات البنية.',
+      'تصميم معماري — أسابيع 2-4: تصميم المكونات والخدمات.',
+      'تطوير وبناء — أسابيع 5-12: تطوير الموديولات الأساسية.',
+      'اختبارات وتحسينات الأداء — أسابيع 13-16.',
+      'نشر وتجهيز للتوسع — أسابيع 17-20: نشر وانتقال إلى الإنتاج.'
+    ];
+    function openDetail(i){ detail.innerHTML = `<div class="slide-content">${notes[i]}</div>`; detail.classList.add('open'); const el = detail.querySelector('.slide-content'); el.style.opacity=0; requestAnimationFrame(()=> el.style.transition='opacity .34s ease, transform .34s ease', el.style.opacity=1); }
+    items.forEach(it=> it.addEventListener('click', ()=>{ items.forEach(x=> x.classList.remove('active')); it.classList.add('active'); detail.classList.remove('open'); const i=+it.dataset.i; setTimeout(()=> openDetail(i), 50); }));
+    items[0].classList.add('active'); openDetail(0);
+    const items = document.querySelectorAll('.v-item');
+    const detail = document.getElementById('detail');
+    const notes = [
+      'اتفاق تقني ومخطط المشروع — أسبوع 0-1: تحديد متطلبات البنية.',
+      'تصميم معماري — أسابيع 2-4: تصميم المكونات والخدمات.',
+      'تطوير وبناء — أسابيع 5-12: تطوير الموديولات الأساسية.',
+      'اختبارات وتحسينات الأداء — أسابيع 13-16.',
+      'نشر وتجهيز للتوسع — أسابيع 17-20: نشر وانتقال إلى الإنتاج.'
+    ];
+    items.forEach(it=> it.addEventListener('click', ()=>{ items.forEach(x=> x.classList.remove('active')); it.classList.add('active'); detail.textContent = notes[+it.dataset.i]; }));
+    items[0].classList.add('active'); detail.textContent=notes[0];
+    const header = document.getElementById('site-header'); if (header) window.addEventListener('scroll', ()=> header.classList.toggle('scrolled', window.scrollY>18));
+    (function(){ if (!document.getElementById('site-footer')){ const f = document.createElement('footer'); f.id='site-footer'; f.innerHTML = `<div class="max-w-5xl mx-auto flex items-center justify-between"><div>© <span id="year">${new Date().getFullYear()}</span> Skink Vision</div><nav class="flex gap-3"><a href="skink.html">الرئيسية</a><a href="plans.html">المسارات</a><a href="portfolio.html">الأعمال</a></nav></div>`; document.body.appendChild(f); } })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Skink Vision — الأعمال</title>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{--brand:#1D4ED8}
+    body{font-family:Almarai, sans-serif;margin:0;background:#030712;color:#e6eef8;min-height:100vh}
+    /* unified header/footer */
+    #site-header{position:sticky;top:0;z-index:80;backdrop-filter:blur(8px);background:rgba(3,7,18,0.12);padding:12px 18px;border-bottom:1px solid rgba(255,255,255,0.03)}
+    #site-header.scrolled{background:rgba(3,7,18,0.6);box-shadow:0 12px 30px rgba(2,6,23,0.6)}
+    #site-footer{color:#9fb0c7;padding:22px 12px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:16px;backdrop-filter:blur(10px);background:rgba(255,255,255,0.02);border-bottom:1px solid rgba(255,255,255,0.03)}
+    header a{color:var(--brand);text-decoration:none}
+    nav a{margin-inline-start:12px;color:#cfe8ff}
+    .page{opacity:0;transform:translateY(8px);transition:opacity .45s ease, transform .45s ease}
+    .page.show{opacity:1;transform:none}
+    .filters{display:flex;gap:8px;flex-wrap:wrap}
+    .filters button{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:#cfe8ff}
+    .filters button.active{background:linear-gradient(90deg,var(--brand),#7C3AED);color:#fff;border-color:transparent}
+    .grid{display:grid;grid-template-columns:1fr;gap:14px}
+    @media(min-width:768px){ .grid{grid-template-columns:repeat(2,1fr)} }
+    .card{position:relative;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.04);padding:18px;border-radius:12px;overflow:hidden;min-height:120px;transition:transform .22s ease,box-shadow .22s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 60px rgba(7,12,20,0.7)}
+    .card h3{color:#fff;margin:0 0 6px}
+    .card p.meta{color:#9fb0c7;margin:0 0 10px}
+    .card .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,7,18,0.6),rgba(3,7,18,0.85));color:#e6eef8;display:flex;align-items:flex-end;padding:16px;transform:translateY(100%);transition:transform .28s cubic-bezier(.2,.9,.2,1)}
+    .card:hover .overlay{transform:none}
+    .card .overlay p{margin:0}
+    .card .links{margin-top:8px}
+    .glass-small{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);color:#cfe8ff;font-size:13px}
+    /* page fade transitions */
+    body.fade-out{opacity:0;transition:opacity .28s ease}
+  </style>
+</head>
+<body class="bg-[#F9F6EE] text-[#111827] antialiased">
+  <div id="scrollProgress" aria-hidden="true" style="position:fixed;inset:0 0 auto 0;height:3px;z-index:80;background:linear-gradient(90deg,var(--brand,#1D4ED8),#7C3AED);width:0%;transition:width 160ms linear"></div>
+  <div class="pointer-events-none fixed inset-0 opacity-[0.22]"><div class="absolute inset-0" style="background-image:linear-gradient(to right, rgba(37,99,235,0.08) 1px, transparent 1px),linear-gradient(to bottom, rgba(37,99,235,0.08) 1px, transparent 1px);background-size: 3.5rem 3.5rem;mask-image: radial-gradient(70% 60% at 50% 18%, black 35%, transparent 72%);"></div></div>
+
+  <header class="sticky top-0 z-50 backdrop-blur-xl" style="background-color: #f9f6ee;">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <div class="flex items-center gap-3">
+          <a href="skink.html" class="group inline-flex items-center gap-3">
+            <div class="h-9 w-9 rounded-xl bg-[#F9F6EE] text-white grid place-items-center shadow-sm"><img id="brandLogo" src="assets/logo.png" data-light-src="assets/logo.png" data-dark-src="assets/logo white.png" alt="SV" class="h-6 w-6 object-contain" onerror="this.style.display='none'"></div>
+            <div class="leading-tight">
+              <div class="font-['Montserrat'] font-medium tracking-tight text-sm text-[#111827]">skinkvision</div>
+              <div class="font-['Almarai'] text-xs text-[#6B7280]">Web • UI/UX • Marketing</div>
+            </div>
+          </a>
+        </div>
+        <nav class="hidden lg:flex items-center gap-1 font-['Almarai'] text-sm text-[#6B7280]">
+          <a class="rounded-lg px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="skink.html">الرئيسية</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="#">أعمالنا</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="plans.html">المسارات</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="#contact">تواصل معنا</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button id="menuBtn" class="lg:hidden inline-flex items-center justify-center rounded-xl border border-black/10 bg-white/70 px-3 py-2 text-[#111827] shadow-sm hover:bg-white" aria-expanded="false" aria-controls="mobileMenu"><span class="sr-only">فتح القائمة</span><i data-lucide="menu" class="h-5 w-5"></i></button>
+        </div>
+      </div>
+      <div id="mobileMenu" class="lg:hidden hidden pb-4">
+        <div class="rounded-2xl border border-black/10 bg-white/75 p-3 shadow-sm">
+          <div class="grid gap-1 font-['Almarai'] text-sm text-[#6B7280]"><a class="rounded-xl px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="skink.html">الرئيسية</a><a class="rounded-xl px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="plans.html">المسارات</a><a class="rounded-xl px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="portfolio.html">الأعمال</a><a class="rounded-xl px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="#contact">تواصل معنا</a></div>
+        </div>
+      </div>
+      </div>
+    <div class="h-px w-full bg-black/5"></div>
+  </header>
+
+  <main class="page" id="page">
+    <section class="max-w-5xl mx-auto p-6">
+      <h1 class="text-2xl font-bold mb-3">أعمالنا — Portfolio Hub</h1>
+      <p class="text-sm text-gray-400 mb-6">استعرض المشاريع وفلتر حسب النوع.</p>
+
+      <div class="filters mb-6" role="tablist">
+        <button data-filter="all" class="active">الكل</button>
+        <button data-filter="website">مواقع</button>
+        <button data-filter="app">تطبيقات</button>
+        <button data-filter="branding">هوية</button>
+      </div>
+
+      <div id="grid" class="grid">
+        <article class="card" data-type="website">
+          <h3>متجر الملابس X <span class="glass-small">متجر</span></h3>
+          <p class="meta">متجر إلكتروني متعدد اللغات</p>
+          <div class="overlay"><div><p>متجر مهيأ للبيع الدولي وسرعة تحميل ممتازة. واجهة سهلة الاستخدام ونظام إدارة متكامل.</p><div class="links"><a href="case-study.html?id=1" class="glass-small">عرض الحالة</a></div></div></div>
+        </article>
+
+        <article class="card" data-type="app">
+          <h3>تطبيق توصيل Y <span class="glass-small">تطبيق</span></h3>
+          <p class="meta">iOS و Android، لوحة تحكم للسائقين</p>
+          <div class="overlay"><div><p>تطبيق يركز على السرعة وتجربة المستخدم، تكامل خرائط ودفع آمن.</p><div class="links"><a href="case-study.html?id=2" class="glass-small">عرض الحالة</a></div></div></div>
+        </article>
+
+        <article class="card" data-type="branding">
+          <h3>هوية بصرية لـ Z <span class="glass-small">هوية</span></h3>
+          <p class="meta">Branding ومواد تسويقية</p>
+          <div class="overlay"><div><p>هوية متسقة، دليل علامات، ونماذج تسويق متعددة القنوات.</p><div class="links"><a href="case-study.html?id=3" class="glass-small">عرض الحالة</a></div></div></div>
+        </article>
+
+        <article class="card" data-type="website">
+          <h3>Landing Page A <span class="glass-small">Landing</span></h3>
+          <p class="meta">صفحة هبوط لتحويل الزوار</p>
+          <div class="overlay"><div><p>صفحة هبوط مركزة على تحويل الزوار وتقارير A/B.</p><div class="links"><a href="case-study.html?id=4" class="glass-small">عرض الحالة</a></div></div></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 rounded-xl bg-[#F9F6EE] text-white grid place-items-center shadow-sm"><img src="assets/logo.png" alt="SV" class="h-6 w-6 object-contain" onerror="this.style.display='none'"></div>
+          <div>
+            <div class="font-['Montserrat'] font-medium tracking-tight text-sm text-[#111827]">skinkvision</div>
+            <div class="font-['Almarai'] text-xs text-[#6B7280]">تصميم • تطوير • تسويق</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 font-['Almarai'] text-xs text-[#6B7280]"><a href="#services" class="rounded-lg px-3 py-2 hover:bg-black/5 transition">خدماتنا</a><a href="#portfolio" class="rounded-lg px-3 py-2 hover:bg-black/5 transition">أعمالنا</a><a href="#contact" class="rounded-lg px-3 py-2 hover:bg-black/5 transition">اتصل بنا</a></div>
+      </div>
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="font-['Montserrat'] text-xs text-[#6B7280]">© <span id="year">2026</span> Skink Vision. All rights reserved.</div>
+        <div class="font-['Almarai'] text-xs text-[#6B7280]">واجهة خفيفة وسريعة التحميل، مناسبة لكل الأجهزة.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // common page init
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.getElementById('page').classList.add('show');
+      document.getElementById('year').textContent = new Date().getFullYear();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // simple page transition: intercept links
+    document.querySelectorAll('a[href]').forEach(a=>{
+      const href = a.getAttribute('href');
+      if (!href.startsWith('#') && href.endsWith('.html')) {
+        a.addEventListener('click', (e)=>{
+          e.preventDefault();
+          document.body.classList.add('fade-out');
+          setTimeout(()=> location.href = href, 260);
+        });
+      }
+    });
+
+    // filtering logic with accessible active state
+    const grid = document.getElementById('grid');
+    const buttons = document.querySelectorAll('[data-filter]');
+    buttons.forEach(btn=> btn.addEventListener('click', ()=>{
+      buttons.forEach(b=> b.classList.remove('active'));
+      btn.classList.add('active');
+      const f = btn.getAttribute('data-filter');
+      grid.querySelectorAll('[data-type]').forEach(card=>{
+        if (f==='all' || card.dataset.type===f) { card.style.display=''; card.style.opacity=0; requestAnimationFrame(()=> card.style.opacity=1); }
+        else card.style.display='none';
+      });
+    }));
+
+    // add hover scale/glow for interactive elements
+    document.querySelectorAll('a, button').forEach(el=> el.addEventListener('mouseover', ()=> el.style.transform='translateY(-3px) scale(1.02)'));
+    document.querySelectorAll('a, button').forEach(el=> el.addEventListener('mouseout', ()=> el.style.transform=''));
+
+    // header scroll behavior
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', ()=> header.classList.toggle('scrolled', window.scrollY>18));
+
+    // intercept links for fade transitions
+    document.querySelectorAll('a[href]').forEach(a=>{
+      const href = a.getAttribute('href');
+      if (!href.startsWith('#') && href.endsWith('.html')) {
+        a.addEventListener('click', (e)=>{
+          e.preventDefault(); document.body.classList.add('fade-out'); setTimeout(()=> location.href = href, 240);
+        });
+      }
+    });
+  </script>
+</body>
+</html>

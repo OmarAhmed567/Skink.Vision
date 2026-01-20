@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>مسارات Skink Vision</title>
+  <link href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body{font-family:Almarai;margin:0;padding:24px;background:#030712;color:#e6eef8}
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    header a{color:var(--brand,#1D4ED8)}
+    .page{opacity:0;transform:translateY(8px);transition:opacity .45s ease, transform .45s ease}
+    .page.show{opacity:1;transform:none}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.04);padding:18px;border-radius:12px;color:#cfe8ff;text-decoration:none;display:block}
+    .grid{display:grid;gap:14px}
+    @media(min-width:640px){ .grid{grid-template-columns:repeat(3,1fr)} }
+    body.fade-out{opacity:0;transition:opacity .28s ease}
+    /* table glass styling and highlight for Growth column */
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(12px);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);}
+    table thead th:nth-child(3), table tbody td:nth-child(3){background:linear-gradient(180deg, rgba(29,78,216,0.06), rgba(29,78,216,0.02));border-radius:8px}
+    a.card.best{box-shadow:0 10px 40px rgba(29,78,216,0.12);border:1px solid rgba(29,78,216,0.14)}
+    .glass-small{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.04);color:#cfe8ff;font-size:13px}
+  </style>
+</head>
+<body class="bg-[#F9F6EE] text-[#111827] antialiased">
+  <div id="scrollProgress" aria-hidden="true" style="position:fixed;inset:0 0 auto 0;height:3px;z-index:80;background:linear-gradient(90deg,var(--brand,#1D4ED8),#7C3AED);width:0%;transition:width 160ms linear"></div>
+  <div class="pointer-events-none fixed inset-0 opacity-[0.22]"><div class="absolute inset-0" style="background-image:linear-gradient(to right, rgba(37,99,235,0.08) 1px, transparent 1px),linear-gradient(to bottom, rgba(37,99,235,0.08) 1px, transparent 1px);background-size: 3.5rem 3.5rem;mask-image: radial-gradient(70% 60% at 50% 18%, black 35%, transparent 72%);"></div></div>
+
+  <header class="sticky top-0 z-50 backdrop-blur-xl" style="background-color: #f9f6ee;">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-16 items-center justify-between">
+        <div class="flex items-center gap-3">
+          <a href="skink.html" class="group inline-flex items-center gap-3">
+            <div class="h-9 w-9 rounded-xl bg-[#F9F6EE] text-white grid place-items-center shadow-sm"><img id="brandLogo" src="assets/logo.png" data-light-src="assets/logo.png" data-dark-src="assets/logo white.png" alt="SV" class="h-6 w-6 object-contain" onerror="this.style.display='none'"></div>
+            <div class="leading-tight">
+              <div class="font-['Montserrat'] font-medium tracking-tight text-sm text-[#111827]">skinkvision</div>
+              <div class="font-['Almarai'] text-xs text-[#6B7280]">Web • UI/UX • Marketing</div>
+            </div>
+          </a>
+        </div>
+        <nav class="hidden lg:flex items-center gap-1 font-['Almarai'] text-sm text-[#6B7280]">
+          <a class="rounded-lg px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="skink.html">الرئيسية</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="#">المسارات</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="portfolio.html">أعمالنا</a>
+          <a class="rounded-lg px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="#contact">تواصل معنا</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <button id="menuBtn" class="lg:hidden inline-flex items-center justify-center rounded-xl border border-black/10 bg-white/70 px-3 py-2 text-[#111827] shadow-sm hover:bg-white" aria-expanded="false" aria-controls="mobileMenu"><span class="sr-only">فتح القائمة</span><i data-lucide="menu" class="h-5 w-5"></i></button>
+        </div>
+      </div>
+      <div id="mobileMenu" class="lg:hidden hidden pb-4">
+        <div class="rounded-2xl border border-black/10 bg-white/75 p-3 shadow-sm">
+          <div class="grid gap-1 font-['Almarai'] text-sm text-[#6B7280]"><a class="rounded-xl px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="skink.html">الرئيسية</a><a class="rounded-xl px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="plans.html">المسارات</a><a class="rounded-xl px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="portfolio.html">الأعمال</a><a class="rounded-xl px-3 py-2 hover:bg-black/5 hover:text-[#111827] transition" href="#contact">تواصل معنا</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="h-px w-full bg-black/5"></div>
+  </header>
+
+  <main id="page" class="page max-w-5xl mx-auto">
+    <h1 class="text-2xl font-bold mb-4">المسارات</h1>
+    <div class="grid sm:grid-cols-3">
+      <a class="card" href="path-starter.html"><h3 class="font-semibold">Starter</h3><p class="text-sm">مثالي للمشاريع الصغيرة</p></a>
+      <a class="card best" href="path-growth.html"><h3 class="font-semibold">Growth <span class="glass-small" style="margin-inline-start:8px">Best Value</span></h3><p class="text-sm">للنمو والتوسع</p></a>
+      <a class="card" href="path-dominator.html"><h3 class="font-semibold">Dominator</h3><p class="text-sm">حلول للشركات الكبيرة</p></a>
+    </div>
+
+    <section class="mt-8 panel">
+      <h2 class="font-semibold mb-3">مقارنة المسارات</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm" style="border-collapse:collapse">
+          <thead>
+            <tr style="border-bottom:1px solid rgba(255,255,255,0.06)">
+              <th class="p-3 text-right">الميزة</th>
+              <th class="p-3">Starter</th>
+              <th class="p-3">Growth</th>
+              <th class="p-3">Dominator</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="p-3 text-right">الوقت المُقدّر</td>
+              <td class="p-3">4-6 أسابيع</td>
+              <td class="p-3">8-12 أسابيع</td>
+              <td class="p-3">12-20 أسابيع</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-right">دعم بعد الإطلاق</td>
+              <td class="p-3">14 يوم</td>
+              <td class="p-3">30 يوم</td>
+              <td class="p-3">90 يوم</td>
+            </tr>
+            <tr>
+              <td class="p-3 text-right">الاستضافة وCDN</td>
+              <td class="p-3"><i data-lucide="check" class="text-green-400"></i></td>
+              <td class="p-3"><i data-lucide="check" class="text-green-400"></i></td>
+              <td class="p-3"><i data-lucide="check" class="text-green-400"></i></td>
+            </tr>
+            <tr>
+              <td class="p-3 text-right">تكاملات متقدمة</td>
+              <td class="p-3">—</td>
+              <td class="p-3"><i data-lucide="check" class="text-green-400"></i></td>
+              <td class="p-3"><i data-lucide="check" class="text-green-400"></i></td>
+            </tr>
+            <tr>
+              <td class="p-3 text-right">هندسة مخصصة</td>
+              <td class="p-3">—</td>
+              <td class="p-3">اختياري</td>
+              <td class="p-3"><i data-lucide="check" class="text-green-400"></i></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script>
+    document.addEventListener('DOMContentLoaded', ()=>{
+      document.getElementById('page').classList.add('show');
+      if (window.lucide) lucide.createIcons();
+      document.getElementById('year')?.textContent = new Date().getFullYear();
+    });
+    // intercept links
+    document.querySelectorAll('a[href]').forEach(a=>{
+      const href = a.getAttribute('href');
+      if (!href.startsWith('#') && href.endsWith('.html')) {
+        a.addEventListener('click', (e)=>{ e.preventDefault(); document.body.classList.add('fade-out'); setTimeout(()=> location.href = href, 240); });
+      }
+    });
+    // header scroll
+    const header = document.getElementById('site-header'); if (header) window.addEventListener('scroll', ()=> header.classList.toggle('scrolled', window.scrollY>18));
+  </script>
+
+  <footer id="site-footer">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="h-9 w-9 rounded-xl bg-[#F9F6EE] text-white grid place-items-center shadow-sm"><img src="assets/logo.png" alt="SV" class="h-6 w-6 object-contain" onerror="this.style.display='none'"></div>
+          <div>
+            <div class="font-['Montserrat'] font-medium tracking-tight text-sm text-[#111827]">skinkvision</div>
+            <div class="font-['Almarai'] text-xs text-[#6B7280]">تصميم • تطوير • تسويق</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 font-['Almarai'] text-xs text-[#6B7280]"><a href="#services" class="rounded-lg px-3 py-2 hover:bg-black/5 transition">خدماتنا</a><a href="#portfolio" class="rounded-lg px-3 py-2 hover:bg-black/5 transition">أعمالنا</a><a href="#contact" class="rounded-lg px-3 py-2 hover:bg-black/5 transition">اتصل بنا</a></div>
+      </div>
+      <div class="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="font-['Montserrat'] text-xs text-[#6B7280]">© <span id="year">2026</span> Skink Vision. All rights reserved.</div>
+        <div class="font-['Almarai'] text-xs text-[#6B7280]">واجهة خفيفة وسريعة التحميل، مناسبة لكل الأجهزة.</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
